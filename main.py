@@ -66,10 +66,8 @@ COLUMNS = [
             ("EU leaders clash over €2tn budget", "Macron sets a 31 December deadline in Brussels"),
             ("Germany plans €6.7bn space shield", "Berlin to fund Bundeswehr defences in orbit"),
             ("Warsaw presses NATO on missiles", "Poland wants Russian missiles downed over Ukraine"),
-            ("Britain sanctions satellite firms", "Five Rassvet companies blacklisted in London"),
         ]),
         ("MIDDLE EAST", [
-            ("Rain floods 20,000 Gaza tents", "Hospital wards swamped; 1.4m live in tents"),
             ("Israel seals Gaza 'Yellow Line'", "Barrier finished; two Hamas commanders killed"),
             ("Settler outposts demolished", "Army tears down six in rare West Bank move"),
             ("Tanker struck leaving Hormuz", "Iran threatens Gulf oil terminals in reply"),
@@ -80,10 +78,8 @@ COLUMNS = [
             ("Kim tours Tianjin, heads home", "First China state visit ends with river cruise"),
             ("Ex-first lady's jail term stands", "Kim Keon Hee's total reaches nine years"),
             ("India votes a bigger parliament", "Lok Sabha backs 850 seats, a third for women"),
-            ("Yen breaks 160 to the dollar", "Tokyo and Washington finance chiefs to talk"),
         ]),
         ("AMERICAS", [
-            ("El Niño storm drowns California", "10.11 inches of rain at Thousand Oaks; two dead"),
             ("Justices doubt AR-15 bans", "Supreme Court leans against state rifle bans"),
             ("Radar missed drone that killed six", "US review faults Kuwait port's defences"),
             ("Epstein estate to pay $35m", "Judge approves settlement with accusers"),
@@ -91,7 +87,6 @@ COLUMNS = [
     ],
     [
         ("MONEY", [
-            ("Dow rises a seventh straight day", "Up 320 points as chip shares slide"),
             ("Salesforce sinks 11% on outlook", "Snowflake jumps 7% on a revenue beat"),
             ("Asian stocks gain a sixth day", "Kospi climbs 1%; Seoul passes record budget"),
         ]),
@@ -340,6 +335,24 @@ def paste_scene(page, x, y, w, h):
         draw_scene(page, x, y, w, h)
 
 
+def paste_photo(page, name, x, y, w, h):
+    """Place a secondary news photo (centre-cropped) with a thin frame."""
+    try:
+        from PIL import Image
+        im = Image.open(HERE / "assets" / name).convert("RGB")
+        tw, th = X(w), X(h)
+        scale = max(tw / im.width, th / im.height)
+        im = im.resize((round(im.width * scale), round(im.height * scale)),
+                       Image.LANCZOS)
+        ox = (im.width - tw) // 2
+        oy = int((im.height - th) * 0.4)
+        im = im.crop((ox, oy, ox + tw, oy + th))
+        page.img.paste(im, (X(x), X(y)))
+        page.d.rectangle([X(x), X(y), X(x + w), X(y + h)], outline=INK, width=X(1.0))
+    except Exception:
+        pass
+
+
 def render_page():
     from PIL import Image, ImageDraw, ImageFont
 
@@ -413,9 +426,25 @@ def render_page():
     page.line(M, y, CW, FAINT, 0.9)
     y += 7
 
-    # story columns
+    # secondary photo stories — three more pictures under the lead
     gutter = 22
     col_w = (CW - gutter * 2) / 3
+    photos = [
+        ("gaza.jpg", "Rain floods 20,000 Gaza tents",
+         "Hospital wards swamped; 1.4m live in tents"),
+        ("california.jpg", "El Niño storm drowns California",
+         "10.11 inches of rain at Thousand Oaks; two dead"),
+        ("markets.jpg", "Dow rises a seventh straight day",
+         "Up 320 points as chip shares slide"),
+    ]
+    for i, (fn, head, body) in enumerate(photos):
+        px = M + i * (col_w + gutter)
+        paste_photo(page, fn, px, y, col_w, 84)
+        page.text(px, y + 88, head, F["serif_b"](13))
+        page.text(px, y + 101.5, body, F["serif"](11), (52, 52, 56))
+    y += 126
+
+    # story columns
     top = y
     for ci, desks in enumerate(COLUMNS):
         cx = M + ci * (col_w + gutter)
@@ -428,11 +457,11 @@ def render_page():
                 cy += 5
             page.tracked(cx, cy, desk, F["sans_b"](12), ACCENT, tracking=1.8)
             page.line(cx, cy + 16.5, col_w, INK, 1.1)
-            cy += 20
+            cy += 19
             for head, body in items:
                 page.text(cx, cy, head, F["serif_b"](13))
                 page.text(cx, cy + 13.5, body, F["serif"](11), (52, 52, 56))
-                cy += 28
+                cy += 24
 
     # footer
     page.line(M, 962, CW, INK, 1.6)
