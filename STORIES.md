@@ -193,3 +193,11 @@ hierarchy: four big pictured stories in a row across the top (Kyiv,
 Gaza tents, Kim court, tanker) with the largest type, eight smaller
 pictured stories beneath, ALSO renumbered 13–30 as before. No story,
 fact or source changed.
+
+## v6 layout (punch pass)
+
+Same 4-big + 8-small structure; added the dev leader's two punch
+devices in our own words: a red stat banner across the bottom of
+every pictured story (24+ KILLED IN THE CAPITAL, 20,000+ TENTS
+FLOODED, 737,793 CARDS STOLEN, ...) and a navy "THE DAY IN BRIEF"
+ticker strip under the masthead. No story, fact or source changed.

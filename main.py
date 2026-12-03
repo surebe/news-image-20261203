@@ -43,6 +43,7 @@ DAY_LINE = "Thursday 3 December 2026"
 MASTHEAD_R1 = "30 STORIES · 12 IN PICTURES"
 MASTHEAD_R2 = "SEVEN SECTIONS · ONE DAY"
 ALSO_NOTE = "BRENT $95.50 · 91% ODDS OF A FED RISE, 9 DEC"
+TICKER = ("THE DAY IN BRIEF —  KYIV POUNDED  ·  GAZA FLOODS  ·  KIM TERM UPHELD  ·  TANKER STRUCK  ·  CALIFORNIA STORM  ·  DOW UP A 7TH DAY")
 
 # (slug, tag, headline, summary, source, chip)
 # The four big stories across the top — numbered 1..4 on the page.
@@ -51,22 +52,22 @@ HERO = [
      "Russia pounds Kyiv's embassy district",
      "Missiles hit the historic centre; the German embassy and National "
      "Opera damaged, at least 24 killed.",
-     "REUTERS · AFP", "CONFIRMED"),
+     "REUTERS · AFP", "CONFIRMED", "24+ KILLED IN THE CAPITAL"),
     ("gaza-tents", "MIDDLE EAST · HUMANITARIAN",
      "Rain floods 20,000+ Gaza tents",
      "Winter storms flooded the tent camps of 1.4m displaced people; "
      "aid groups warn of disease.",
-     "REUTERS", "REPORTED"),
+     "REUTERS", "REPORTED", "20,000+ TENTS FLOODED"),
     ("kim-court", "EAST ASIA · JUSTICE",
      "Court upholds ex-first lady's five-year term",
      "Appeals court kept her five-year term for luxury gifts; with an "
      "earlier ruling, nine years in all.",
-     "REUTERS", "OFFICIAL"),
+     "REUTERS", "OFFICIAL", "FIVE-YEAR TERM UPHELD"),
     ("tanker", "MIDDLE EAST · ENERGY",
      "Tanker struck leaving Hormuz",
      "An explosion holed the tanker off Oman; crew safe. Tehran "
      "threatens Gulf oil sites.",
-     "UKMTO", "REPORTED"),
+     "UKMTO", "REPORTED", "HORMUZ ON EDGE"),
 ]
 
 # The eight smaller pictured stories beneath — numbered 5..12.
@@ -74,35 +75,35 @@ SMALL = [
     ("kim-train", "EAST ASIA · DIPLOMACY",
      "Kim Jong Un heads home after first China state visit",
      "Tianjin tour ends the first state visit of his 15 years in power.",
-     "REUTERS", "REPORTED"),
+     "REUTERS", "REPORTED", "HEADS HOME FROM CHINA"),
     ("india-parliament", "SOUTH ASIA · PARLIAMENT",
      "India votes a bigger parliament: 850 seats",
      "Seats rise 790 to 850; a third reserved for women. Passed 363 votes.",
-     "NDTV · JAGRAN", "OFFICIAL"),
+     "NDTV · JAGRAN", "OFFICIAL", "850 SEATS · 363 VOTES FOR"),
     ("eu-budget", "EUROPE · BUDGET",
      "EU leaders clash over €2tn budget",
      "Brussels talks on the 2028–34 budget and Ukraine aid.",
-     "AFP", "REPORTED"),
+     "AFP", "REPORTED", "€2TN ON THE TABLE"),
     ("space-shield", "EUROPE · SPACE DEFENCE",
      "Germany plans €6.7bn space shield",
      "Military space-defence plan goes to parliament within weeks.",
-     "REUTERS", "REPORTED"),
+     "REUTERS", "REPORTED", "€6.7BN SPACE PLAN"),
     ("nato-missiles", "EUROPE · NATO",
      "Warsaw presses NATO on missiles",
      "Poland wants missiles downed over Ukraine; Germany reluctant.",
-     "THE SILK PARADOX", "REPORTED"),
+     "THE SILK PARADOX", "REPORTED", "MISSILES OVER UKRAINE?"),
     ("california-storm", "AMERICAS · WEATHER",
      "Record storm floods California",
      "10.11in of rain in a day; 100+ rescued, two dead.",
-     "NATL WEATHER SERVICE", "OFFICIAL"),
+     "NATL WEATHER SERVICE", "OFFICIAL", "10.11IN OF RAIN IN A DAY"),
     ("ai-cards", "TECHNOLOGY · CRIME",
      "AI agents stole 737,793 cards",
      "AI agents breached three payment processors; 400,250 cards live.",
-     "SOCRADAR · THE REGISTER", "CLAIM"),
+     "SOCRADAR · THE REGISTER", "CLAIM", "737,793 CARDS STOLEN"),
     ("chess", "SPORT · CHESS",
      "Sindarov holds Gukesh, leads 4.5–2.5",
      "Game 7 drawn in 48 moves; Sindarov held his lead over Gukesh.",
-     "ANI · FIDE", "OFFICIAL"),
+     "ANI · FIDE", "OFFICIAL", "LEADS 4.5–2.5"),
 ]
 
 # (headline, source) — numbered 13..30 on the page
@@ -137,6 +138,7 @@ FOOTER_3 = "Pictures are drawn scenes in a photographic style, not news photogra
 CREAM = (243, 237, 220)
 CARD_BG = (253, 251, 245)
 NAVY = (26, 40, 72)
+NAVY_DARK = (18, 29, 54)
 INK = (24, 26, 30)
 BODY = (38, 40, 44)
 GREY = (96, 94, 90)
@@ -218,7 +220,7 @@ def paste_picture(page, slug, x, y, w, h):
 
 
 def draw_card(page, idx, card, x, y, w, h, big):
-    slug, tag, headline, summary, source, chip = card
+    slug, tag, headline, summary, source, chip, banner = card
     F = page.f
     page.rect(x, y, w, h, CARD_BG)
     page.d.rectangle([X(x), X(y), X(x + w), X(y + h)], outline=NAVY, width=X(1.1))
@@ -226,6 +228,13 @@ def draw_card(page, idx, card, x, y, w, h, big):
     art_w, art_h = 228, 152
     ax = x + (w - art_w) / 2
     paste_picture(page, slug, ax, y + 1, art_w, art_h)
+
+    # red stat banner across the picture's bottom edge
+    bh = 16 if big else 13.5
+    page.rect(ax, y + art_h - bh, art_w, bh, RED)
+    bf = F["sans_b"](10.5 if big else 9)
+    page.text(ax + (art_w - page.twidth(banner, bf)) / 2, y + art_h - bh + (2.5 if big else 2),
+              banner, bf, (255, 255, 255))
 
     # red number badge over the picture's top-left corner
     cx, cy, r = ax + 14, y + 15, 11.5
@@ -280,26 +289,29 @@ def render_page():
     CW = PAGE - 2 * M
 
     # ---- masthead: navy band -------------------------------------------
-    page.rect(0, 0, PAGE, 80, NAVY)
-    page.rect(0, 80, PAGE, 3, OCHRE)
-    page.tracked(M + 2, 10, PAPER_NAME, F["sans_b"](12.5), OCHRE, tracking=3.2)
-    page.text(M, 26, DAY_LINE, F["serif_b"](36), CREAM_TX)
-    page.tracked(0, 28, MASTHEAD_R1, F["sans_b"](11), CREAM_TX,
+    page.rect(0, 0, PAGE, 76, NAVY)
+    page.rect(0, 76, PAGE, 3, OCHRE)
+    page.tracked(M + 2, 9, PAPER_NAME, F["sans_b"](12.5), OCHRE, tracking=3.2)
+    page.text(M, 24, DAY_LINE, F["serif_b"](36), CREAM_TX)
+    page.tracked(0, 26, MASTHEAD_R1, F["sans_b"](11), CREAM_TX,
                  tracking=1.6, right_at=PAGE - M)
-    page.tracked(0, 46, MASTHEAD_R2, F["sans_b"](11), OCHRE,
+    page.tracked(0, 44, MASTHEAD_R2, F["sans_b"](11), OCHRE,
                  tracking=1.6, right_at=PAGE - M)
 
     # ---- top row: the four big stories ------------------------------------
     gap = 9
     w = (CW - 3 * gap) / 4
-    y = 90
-    hero_h = 288
+    page.rect(0, 79, PAGE, 19, NAVY_DARK)
+    page.text_center(PAGE / 2, 83.5, TICKER, F["sans_b"](10), OCHRE)
+
+    y = 106
+    hero_h = 282
     for c in range(4):
         draw_card(page, c + 1, HERO[c], M + c * (w + gap), y, w, hero_h, big=True)
     y += hero_h + 8
 
     # ---- beneath: two rows of four smaller pictured stories ---------------
-    small_h = 244
+    small_h = 240
     for r in range(2):
         for c in range(4):
             draw_card(page, 5 + r * 4 + c, SMALL[r * 4 + c],
