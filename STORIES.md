@@ -1,0 +1,150 @@
+# Stories — Thursday 3 December 2026
+
+Every story below was reported on 3 December 2026 (wire copy dated 3 Dec, or
+Dec 2-evening events first reported in 3 Dec editions in other time zones).
+Excluded after checking: Warren Buffett's death (1 Dec), Oxford's word of the
+year "slopaganda" (announced 30 Nov), the Mauritania capsize toll (1 Dec) and
+an unverified report of Michael Caine's death (single aggregator, no wire).
+
+## Lead
+
+- **Russia pounds Kyiv's embassy district** — Reuters / AFP / Le Monde, 3 Dec.
+  Waves of Russian drones and missiles struck Kyiv's historic centre on
+  Wednesday, damaging the German embassy and the National Opera House and
+  killing at least 24 people across Ukraine (AFP count via The Silk Paradox,
+  3 Dec; Reuters via DevDiscourse put the toll at 19+ and rising). Six died at
+  a crowded Kharkiv bus station; 10 were killed in Kyiv. It came as NATO
+  foreign ministers met in Brussels, where Poland urged allies to intercept
+  Russian missiles over Ukraine and US Secretary of State Marco Rubio warned
+  the war could spill over with "unimaginable" dangers.
+
+## Stat band
+
+- **24** — killed in Russia's strikes across Ukraine (AFP).
+- **20,000+** — tents flooded or damaged by heavy rain in Gaza (Reuters).
+- **$95.50** — Brent crude per barrel, up on Strait of Hormuz tanker attacks (Reuters).
+- **737,793** — payment cards stolen by criminals using AI agents (SOCRadar via The Register).
+- **€6.7bn** — Germany's planned space-defence package (Reuters).
+- **91%** — market-implied odds of a Federal Reserve rate rise on 9 December (CME FedWatch).
+
+## Europe
+
+- **EU leaders clash over €2tn budget** — AFP, 3 Dec. Leaders meet in Brussels
+  over the 2028–34 budget and Ukraine aid; Macron threatens to walk away if
+  there is no deal before 2027 (31 Dec ultimatum); Merz links the budget to
+  Ukraine funding by all 27; Costa's compromise cuts €204bn.
+- **Germany plans €6.7bn space-defence package** — Reuters summary, 3 Dec.
+  €6.7 billion ($7.3bn) to boost the armed forces' defence capabilities in
+  space, to go before parliament in the coming weeks.
+- **Warsaw presses NATO to intercept missiles** — The Silk Paradox, 3 Dec.
+  Poland asked allies to consider intercepting Russian missiles and drones
+  over Ukraine; Germany reluctant to fire outside alliance territory.
+- **Britain sanctions Rassvet satellite firms** — Le Monde, 3 Dec. The UK
+  foreign secretary announced new sanctions on five companies developing
+  Rassvet, Russia's military-communications satellite system.
+- **Nobel Peace Prize body chief will not get new term** — Reuters summary,
+  3 Dec. Norway's Labour Party says the committee chair will not be renewed,
+  days before the ceremony.
+
+## Middle East
+
+- **Heavy rain floods 20,000+ tents in Gaza** — Reuters, 3 Dec. Rain flooded
+  thousands of tents and some hospital wards; the Hamas-run media office said
+  more than 20,000 tents flooded or damaged; UN says about 1.4m displaced
+  people live in tents or makeshift shelters.
+- **Israel completes southern Gaza barrier** — Israel RealTime / IDF, 3 Dec.
+  Engineers completed a ditch-and-earthen-bank barrier along the Yellow Line;
+  the IDF and Shin Bet said strikes killed Hamas naval cell commander Nafed
+  Masran and aerial-array deputy Muhammad Satr.
+- **Israel demolishes six settler outposts** — Reuters summary, 3 Dec. The
+  military demolished six Jewish settler outposts in the West Bank in a rare
+  large-scale operation against settler violence.
+- **Tanker struck leaving the Strait of Hormuz** — UKMTO via Vault, 3 Dec.
+  An LNG tanker was struck by an unknown projectile leaving the strait, crew
+  safe; Iran's armed forces chief warned Iran would strike Gulf oil terminals
+  if its own energy sites were attacked; NYT reported at least 15 escorted
+  merchant vessels attacked since mid-November.
+- **Trump clears Syria for US military assistance** — Reuters summary, 3 Dec.
+  The latest step towards normalising ties; arms sales still need Congress.
+
+## Asia-Pacific
+
+- **Kim Jong Un tours Tianjin, heads home** — Reuters (Seoul), 3 Dec. Kim
+  toured Tianjin's planning exhibition and took a Haihe river cruise on
+  Wednesday, KCNA said, ending his first state visit to China (1–3 Dec) —
+  the first state visit of his 15 years in power; he left Tianjin by train
+  Wednesday night.
+- **South Korea upholds ex-first lady's five-year term** — Reuters, 3 Dec.
+  The Supreme Court upheld a five-year prison sentence for former first lady
+  Kim Keon Hee for accepting luxury gifts for political favours; with an
+  earlier four-year term her total is nine years.
+- **Lok Sabha passes delimitation bill** — Jagran / NDTV headlines, 3 Dec.
+  The bill raises parliamentary seats from 790 to 850 (passed with 363 votes)
+  alongside the women's reservation of 33% of seats.
+- **Yen breaks 160 per dollar** — Reuters via CNBC TV18, 3 Dec. The yen
+  weakened to about 161.5 per dollar, its softest since late July; Finance
+  Minister Katayama and US Treasury Secretary Bessent planned online talks.
+- **Tata Sons puts ₹11,500 crore into Air India** — Jagran headlines, 3 Dec.
+  The capital infusion follows the carrier's reported ₹22,238 crore annual
+  loss. (Sensex fell 852 points to 83,630 the same session.)
+
+## Americas
+
+- **Record El Niño storm floods Southern California** — NWS via WSNext /
+  Particle News, 3 Dec. Thousand Oaks recorded 10.11 inches of rain in a day;
+  Long Beach and Lancaster airports broke all-time daily records; crews
+  rescued more than 100 people in Ventura County alone; at least two died;
+  the system was moving east into Arizona and the Midwest.
+- **Supreme Court doubts state AR-15 bans** — AP / Bloomberg Law, reported
+  3 Dec. After Wednesday's arguments on Connecticut's and Cook County's
+  bans, justices signalled scepticism; a ruling against the bans could doom
+  similar laws in about a dozen states.
+- **Radar missed drone that killed six US soldiers** — AP via news roundups,
+  3 Dec. A US Army review found radar missed the Iranian drone that killed
+  six American soldiers at a port in Kuwait in March; soldiers said they had
+  warned about the port's defences.
+- **Judge approves Epstein estate's $35m settlement** — Reuters summary,
+  3 Dec. A US judge approved the Epstein estate's $35 million settlement
+  with accusers.
+- **Brazil's economy shrinks 0.4%** — IBGE data via Euronews, reported 3 Dec.
+  The third-quarter contraction was the first in five years and was blamed
+  on high interest rates.
+
+## Money & markets
+
+- **Dow rises for a seventh straight day** — Reuters / CNBC, 3 Dec. The Dow
+  gained about 320 points (0.6%), its longest run since May 2025; the S&P 500
+  was flat and the Nasdaq slipped about 0.5% as chip shares fell (Nvidia −3%).
+- **Salesforce sinks 11% on weak outlook** — CNBC / Vault, 3 Dec. Salesforce
+  fell about 11% after hours on a soft revenue forecast; Snowflake rose more
+  than 7% on a revenue beat ($1.74bn vs $1.66bn expected); C3.ai fell 18%.
+- **Asian stocks gain for a sixth day** — Reuters (Singapore), 3 Dec. MSCI's
+  Asia-Pacific index rose about 0.2–0.4%, South Korea's Kospi about 1% and
+  the Nikkei about 0.5%; Seoul approved a record ₩825 trillion 2027 budget.
+- **Bitcoin slips below $60,000** — market reports, 3 Dec. Bitcoin fell about
+  1.4% to roughly $59,650 amid a 10-day, $4.18bn spot-ETF outflow streak.
+
+## Technology
+
+- **Nvidia's Huang grilled on Capitol Hill** — Reuters summary, 3 Dec.
+  CEO Jensen Huang and the company's general counsel met lawmakers over how
+  Nvidia's coveted AI chips ended up in China; a public Senate Banking
+  hearing followed on Thursday.
+- **AI agents stole 737,793 payment cards** — SOCRadar research via The
+  Register, reported 2–3 Dec. Criminals used the open-source autonomous
+  pentesting agent Strix and the Cairn framework to breach three payment
+  processors; 400,250 cards were unexpired and 184,965 included CVVs; the
+  operation cost about $230 in model tokens.
+
+## Sport
+
+- **Sindarov holds Gukesh, leads 4.5–2.5** — ANI / FIDE, 3 Dec. Game 7 of the
+  World Chess Championship in Geneva was drawn after 48 moves; champion
+  Gukesh pressed with Black but challenger Sindarov held, keeping his
+  two-point lead at the halfway mark. Game 8 follows on Thursday.
+- **Barnes brace sinks Manchester United** — reports, 3 Dec. Harvey Barnes
+  scored twice as Newcastle beat Manchester United 2–1 in the Premier
+  League, a third straight defeat for Mauricio Pochettino's United.
+- **India–New Zealand Test drawn, series shared** — reports, 3 Dec. Rain
+  ruined the second Test; the two-match series ended 0–0 with KL Rahul
+  named player of the series.
