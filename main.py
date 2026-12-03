@@ -332,7 +332,7 @@ def paste_scene(page, x, y, w, h):
         scale = max(tw / im.width, th / im.height)
         im = im.resize((round(im.width * scale), round(im.height * scale)),
                        Image.LANCZOS)
-        ox = (im.width - tw) // 2
+        ox = int((im.width - tw) * 0.35)
         oy = int((im.height - th) * 0.38)
         im = im.crop((ox, oy, ox + tw, oy + th))
         page.img.paste(im, (X(x), X(y)))
@@ -383,8 +383,8 @@ def render_page():
     page.text(M, y + 2, LEAD_SUB, F["serif_i"](16.5), (58, 54, 48))
     y += 28
 
-    paste_scene(page, M, y, CW, 224)
-    y += 232
+    paste_scene(page, M, y, CW, 185)
+    y += 193
     page.text(M, y, LEAD_CAPTION, F["sans"](10.5), GREY)
     y += 16
     for ln in page.wrap(LEAD_STANDFIRST, F["serif"](14), CW):
