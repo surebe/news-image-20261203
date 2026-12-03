@@ -197,7 +197,9 @@ def render_page():
     # ---- hero panorama, full bleed ---------------------------------------
     hero_h = 439
     paste_picture(page, HERE / "assets" / "hero-kyiv.jpg", 0, 0, PAGE, hero_h)
-    page.rect(0, 0, PAGE, 122, (0, 0, 0, 110))          # legibility shade
+    for i in range(150):                                # legibility shade, faded
+        a = int(118 * (1 - i / 150) ** 1.6)
+        page.rect(0, i, PAGE, 1, (0, 0, 0, a))
     page.tracked(M + 2, 16, PAPER_NAME, F["sans_b"](34), WHITE, tracking=2.6)
     page.text(M, 62, DAY_LINE, F["serif_b"](29), WHITE)
     page.tracked(0, 24, MASTHEAD_R1, F["sans_b"](11), WHITE,
