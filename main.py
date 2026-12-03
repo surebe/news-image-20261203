@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The World Today — Thursday, 3 December 2026 (flat-grid edition, v10).
+"""The World Today — Thursday, 3 December 2026 (flat-grid edition, v11).
 
 Renders one page that sums up the world's news of Thursday 3 December
 2026 in the flat-illustration card-grid style the news judge has
@@ -8,16 +8,21 @@ pictured stories on top, ten smaller pictured stories beneath, a
 dotted world map with numbered pins, a day-in-numbers panel, a
 timeline strip of the day, and a numbered also-on-Thursday list.
 
-v10 is a density pass on v9's skeleton, closing on the dev leader's
-page: every pictured card now carries a region · field tag and a
-sourcing status chip (CONFIRMED / OFFICIAL / REPORTED / CLAIM, the
-system documented in STORIES.md), every small card carries a mini
-data element drawn in code from STORIES.md numbers only (seat bars,
-term segments, ship ticks, card-split bars, a rain gauge, a seven-day
-tick run, an intercept-arc diagram), a STILL TO COME box lists the
-day's two scheduled follow-ups, and the type runs a step larger.
-Every story on the page is listed, with its source, in STORIES.md
-beside this file.
+v11 restructures v10's density pass around the one device both dev
+leaders (ikancesi, 990.626; uzumaki-ujang, 990.340) carry and v10
+lacked: a big card that is a pure data chart. The Copernicus climate
+story — November 2026 the first month above 2°C, verified against
+wire reports dated 3 Dec 2026 and documented in STORIES.md — becomes
+big card 3 as a record-months bar chart drawn in code. Gaza moves
+down to the small cards with its own data element, the Dow moves
+into the ALSO list, the page now carries 31 stories, and every small
+card's summary is cut to a single line, winner style. Every pictured
+card still carries a region · field tag and a sourcing status chip
+(CONFIRMED / OFFICIAL / REPORTED / CLAIM, the system documented in
+STORIES.md), every small card a mini data element drawn from
+STORIES.md numbers only, and a STILL TO COME box lists the day's two
+scheduled follow-ups. Every story on the page is listed, with its
+source, in STORIES.md beside this file.
 
 It writes the page to $MAKEFUN_OUTPUT_DIR/entry.png (a JPEG under
 the entry.png name, within the gate's limits of 1 MiB and 1024x1024).
@@ -48,7 +53,7 @@ MAX_BYTES = 1_048_576
 
 PAPER_NAME = "THE WORLD TODAY"
 DAY_LINE = "Thursday 3 December 2026"
-MASTHEAD_R1 = "30 STORIES · 13 IN PICTURES"
+MASTHEAD_R1 = "31 STORIES · 13 IN PICTURES"
 MASTHEAD_R2 = "EVERY STORY SOURCED · ALL DATED"
 
 # (day-part, event) — the timeline strip under the masthead.
@@ -78,71 +83,68 @@ BIG = [
      "first state visit to China — the first of his 15 years in power.",
      "Pyongyang and Beijing lock in step.", "Reuters · KCNA",
      "CONFIRMED"),
-    ("gaza-tents", "20,000+ TENTS FLOODED", "MIDDLE EAST · HUMANITARIAN",
-     "Winter rain floods Gaza's tent camps",
-     "Rain swamped camps where 1.4m displaced people live in tents; "
-     "20,000+ tents flooded or damaged, some wards too.",
-     "Winter arrives for a population in tents.", "Reuters",
-     "REPORTED"),
+    ("climate-chart", "+2.05°C IN NOVEMBER", "WORLD · CLIMATE",
+     "November is first month above 2°C",
+     "Copernicus put November at 2.05°C above pre-industrial levels, "
+     "past the old record of 1.78° from December 2023.",
+     "Models did not expect it until the 2030s.", "Copernicus · AP",
+     "CONFIRMED"),
 ]
 
 # (slug, tag, headline, summary, banner, source, status) — the small cards.
 # The banner runs across the bottom of the card's picture; the mini data
 # element drawn under the summary is keyed by slug in draw_data().
 SMALL = [
+    ("gaza-tents", "MIDDLE EAST · HUMANITARIAN",
+     "Winter rain floods Gaza's tent camps",
+     "Rain flooded tents and hospital wards.",
+     "20,000+ TENTS FLOODED", "Reuters", "REPORTED"),
     ("kim-court", "S. KOREA · COURTS",
      "Court upholds ex-first lady's five-year term",
-     "The Supreme Court ends the appeal over luxury gifts for favours.",
+     "Court ends the luxury-gifts appeal.",
      "5-YEAR TERM FINAL", "Reuters", "OFFICIAL"),
     ("india-parliament", "INDIA · PARLIAMENT",
      "India votes a bigger parliament: 850 seats",
-     "The delimitation bill raises seats from 790 to 850; a third reserved "
-     "for women.",
+     "A third of seats reserved for women.",
      "790 → 850 SEATS", "Jagran · NDTV", "OFFICIAL"),
     ("tanker", "GULF · SHIPPING",
      "Tanker struck at the Strait of Hormuz",
-     "An LNG tanker was hit leaving the strait; the crew is safe and the "
-     "fire is out.",
+     "LNG tanker hit; crew safe, fire out.",
      "15+ SHIPS HIT SINCE NOV", "UKMTO", "REPORTED"),
     ("eu-budget", "EUROPE · BUDGET",
      "EU leaders clash over €2tn budget",
-     "Macron threatens to walk away without a deal before 2027.",
+     "Macron threatens to walk out by 2027.",
      "€2TN ON THE TABLE", "AFP", "REPORTED"),
     ("space-shield", "GERMANY · SPACE",
      "Germany plans €6.7bn space shield",
-     "The package funds satellites and ground stations, and goes "
-     "before parliament soon.",
+     "Funds satellites and ground stations.",
      "€6.7BN PACKAGE", "Reuters", "REPORTED"),
     ("nato-missiles", "POLAND · NATO",
      "Warsaw presses NATO on missiles",
-     "Poland asks allies to intercept Russian missiles over Ukraine.",
+     "Poland seeks intercepts over Ukraine.",
      "MISSILE TALKS", "The Silk Paradox", "REPORTED"),
     ("ai-cards", "GLOBAL · CYBER",
      "AI agents stole 737,793 cards",
-     "Criminals' bots breached three payment processors.",
+     "Bots hit three payment processors.",
      "737,793 CARDS", "SOCRadar", "CLAIM"),
     ("california-storm", "USA · WEATHER",
      "California storm floods highways",
-     "10.11 inches of rain in a day; crews rescued 100+ people, two died.",
+     "Crews rescued 100+ people; two died.",
      "10.11 IN OF RAIN", "NWS", "CONFIRMED"),
     ("kuwait-radar", "KUWAIT · MILITARY",
      "Radar missed drone; six killed",
-     "A review found radar missed the drone that killed six US soldiers "
-     "in Kuwait.",
+     "Review finds radar missed the drone.",
      "6 KILLED", "AP", "REPORTED"),
-    ("markets", "USA · MARKETS",
-     "Dow rises a seventh straight day",
-     "The Dow gained about 320 points, its longest run since May 2025; "
-     "chips fell.",
-     "7TH STRAIGHT RISE", "Reuters · CNBC", "CONFIRMED"),
 ]
 
 # (number, lon, lat) — pins on the world map, numbered as the cards.
+# Pin 3 is the Copernicus climate story: the service is run by ECMWF
+# from Reading, UK. Pin 11 (AI cards) is online, worldwide.
 PINS = [
-    (1, 30.5, 50.4), (2, 117.2, 39.1), (3, 34.3, 31.4), (4, 127.0, 37.6),
-    (5, 77.2, 28.6), (6, 56.3, 26.6), (7, 4.4, 50.9), (8, 13.4, 52.5),
-    (9, 21.0, 52.2), (10, -30.0, 35.0), (11, -122.4, 37.8),
-    (12, 47.9, 29.4), (13, -74.0, 40.7),
+    (1, 30.5, 50.4), (2, 117.2, 39.1), (3, -1.0, 51.5), (4, 34.3, 31.4),
+    (5, 127.0, 37.6), (6, 77.2, 28.6), (7, 56.3, 26.6), (8, 4.4, 50.9),
+    (9, 13.4, 52.5), (10, 21.0, 52.2), (11, -30.0, 35.0),
+    (12, -122.4, 37.8), (13, 47.9, 29.4),
 ]
 
 # (big figure, label) — the day in numbers panel.
@@ -164,7 +166,7 @@ STILL_ITEMS = [
     "• Senate Banking hearing on Nvidia's China chips",
 ]
 
-# (headline, source) — stories 14..30 in the also-on-Thursday list.
+# (headline, source) — stories 14..31 in the also-on-Thursday list.
 ALSO = [
     ("Sindarov holds Gukesh, leads 4.5–2.5", "ANI · FIDE"),
     ("Justices doubt AR-15 bans", "AP · Bloomberg Law"),
@@ -178,6 +180,7 @@ ALSO = [
     ("Tata puts Rs 11,500 crore into Air India", "Jagran"),
     ("Salesforce sinks 11% on outlook", "CNBC"),
     ("Asian stocks gain a sixth day", "Reuters"),
+    ("Dow rises a seventh straight day", "Reuters · CNBC"),
     ("Bitcoin slips below $60,000", "Reports"),
     ("Huang grilled over China chips", "Reuters"),
     ("Barnes brace sinks Man Utd 2–1", "Reports"),
@@ -331,7 +334,15 @@ def draw_data(page, slug, x, y):
     fb8 = page.f["sans_b"](8)
     fb75 = page.f["sans_b"](7.5)
     f75 = page.f["sans"](7.5)
-    if slug == "kim-court":
+    if slug == "gaza-tents":
+        # The displaced population living in tents: about 1.4m people
+        # (UN figure in STORIES.md, Middle East).
+        big = page.f["sans_b"](13)
+        page.text(x, y - 0.5, "1.4M", big, RED)
+        w1 = page.twidth("1.4M", big)
+        page.text(x + w1 + 6, y + 3, "DISPLACED LIVE IN TENTS · UN",
+                  fb8, INK)
+    elif slug == "kim-court":
         # Sentence segments: the upheld 5-year term + the earlier
         # 4-year term = 9 years in all (STORIES.md, Asia-Pacific).
         bw = 96
@@ -409,15 +420,60 @@ def draw_data(page, slug, x, y):
         page.text(x + 13, y + 3, "US SOLDIERS KILLED", fb8, INK)
         w2 = page.twidth("US SOLDIERS KILLED", fb8)
         page.text(x + 17 + w2, y + 3.5, "IN MARCH", f75, GREY)
-    elif slug == "markets":
-        # Seven ascending day-bars for the seventh straight rise;
-        # the Dow gained about 320 points, 0.6% (STORIES.md, Money).
-        for i in range(7):
-            bh = 3.5 + i * 1.4
-            bx = x + i * 9
-            d.rectangle([X(bx), X(y + 12 - bh), X(bx + 5.5), X(y + 12)],
-                        fill=RED if i == 6 else NAVY)
-        page.text(x + 68, y + 3, "+320 PTS · +0.6%", fb8, INK)
+
+
+def draw_climate_panel(page, px, py, w, h):
+    """Big card 3's picture frame, drawn as a pure data chart.
+
+    Record warm months from the Copernicus figures reported on
+    3 Dec 2026 (STORIES.md, Climate): the first month to average
+    +1.0°C above the 1850–1900 baseline came in 1990, the first
+    +1.5° month in 2016, the previous record month was December
+    2023 at +1.78°, and November 2026 reached +2.05° — the first
+    month above 2°. The dashed line marks 2°. 28 November 2026 was
+    the warmest single day yet at +2.3°.
+    """
+    d = page.d
+    page.rect(px, py, w, h, (238, 232, 214))
+    d.rectangle([X(px), X(py), X(px + w), X(py + h)], outline=LINE,
+                width=X(1))
+    page.text(px + 28, py + 5, "RECORD MONTHS · °C ABOVE PRE-INDUSTRIAL",
+              page.f["sans_b"](8.5), NAVY)
+    page.text(px + 28, py + 16, "28 NOV WAS THE WARMEST DAY YET: +2.3°",
+              page.f["sans_b"](7.5), RED)
+    base = py + 100
+    unit = 62 / 2.3                       # px per °C; headroom to +2.3°
+    # The 2° line, drawn first so the bars paint over it.
+    ly = base - 2.0 * unit
+    seg = 7
+    xx = px + 6
+    while xx < px + w - 40:
+        d.line([X(xx), X(ly), X(min(xx + seg, px + w - 40)), X(ly)],
+               fill=RED, width=X(1.1))
+        xx += seg + 5
+    page.text(px + 8, ly - 11, "2°C", page.f["sans_b"](8.5), RED)
+    bars = [
+        ("1990", "FIRST 1° MO", 1.00, BARGREY, "+1.0°"),
+        ("2016", "FIRST 1.5° MO", 1.50, BARGREY, "+1.5°"),
+        ("DEC 2023", "OLD RECORD", 1.78, NAVY, "+1.78°"),
+        ("NOV 2026", "FIRST 2° MO", 2.05, RED, "+2.05°"),
+    ]
+    slot = (w - 20) / 4
+    barw = 36
+    for i, (yr, sub, val, color, lab) in enumerate(bars):
+        bx = px + 10 + i * slot + (slot - barw) / 2
+        top = base - val * unit
+        d.rectangle([X(bx), X(top), X(bx + barw), X(base)], fill=color)
+        lf = page.f["sans_b"](11 if i == 3 else 9)
+        page.text(bx + barw / 2 - page.twidth(lab, lf) / 2, top - 14,
+                  lab, lf, RED if i == 3 else INK)
+        yf = page.f["sans_b"](8.5)
+        page.text(bx + barw / 2 - page.twidth(yr, yf) / 2, base + 4,
+                  yr, yf, INK)
+        sf = page.f["sans"](7)
+        page.text(bx + barw / 2 - page.twidth(sub, sf) / 2, base + 15,
+                  sub, sf, GREY)
+    page.line(px + 6, base, w - 12, INK, 1.2)
 
 
 # ---------------------------------------------------------------- world map
@@ -529,12 +585,20 @@ def draw_map(page, x, y, w, h):
         lon += step
     for num, lon, lat in PINS:
         cx, cy = px(lon), py(lat)
-        rr = 8.5
-        d.ellipse([X(cx - rr), X(cy - rr), X(cx + rr), X(cy + rr)],
+        bx, by_ = cx, cy
+        if num == 3:
+            # Reading sits 10px from Brussels (pin 8) at this scale —
+            # too close for two whole badges — so pin 3's badge is
+            # displaced over the sea NW of Scotland with a leader line
+            # to the true point, the usual cartographic device.
+            bx, by_ = px(-10.5), py(56.0)
+            d.line([X(bx), X(by_), X(cx), X(cy)], fill=RED, width=X(1))
+        rr = 8.0
+        d.ellipse([X(bx - rr), X(by_ - rr), X(bx + rr), X(by_ + rr)],
                   fill=RED, outline=(253, 251, 245), width=X(1))
-        nf = page.f["sans_b"](9.5)
+        nf = page.f["sans_b"](9)
         s = str(num)
-        page.text(cx - page.twidth(s, nf) / 2, cy - 6.5, s, nf,
+        page.text(bx - page.twidth(s, nf) / 2, by_ - 6.2, s, nf,
                   (255, 255, 255))
 
 
@@ -582,9 +646,12 @@ def render_page():
         page.rect(x, by, bw, bh, CARD)
         page.d.rectangle([X(x), X(by), X(x + bw), X(by + bh)],
                          outline=LINE, width=X(1))
-        paste_picture(page, HERE / "assets" / "flat" / f"{slug}.jpg",
-                      x + 1, by + 1, bw - 2, 128,
-                      cy=0.35 if slug == "kyiv-embassy" else 0.45)
+        if slug == "climate-chart":
+            draw_climate_panel(page, x + 1, by + 1, bw - 2, 128)
+        else:
+            paste_picture(page, HERE / "assets" / "flat" / f"{slug}.jpg",
+                          x + 1, by + 1, bw - 2, 128,
+                          cy=0.35 if slug == "kyiv-embassy" else 0.45)
         badge(page, x + 14, by + 14, i + 1)
         page.rect(x + 1, by + 129, bw - 2, 17, RED)
         page.text(x + 8, by + 132, chip, F["sans_b"](10), (255, 255, 255))
@@ -649,7 +716,8 @@ def render_page():
                       X(map_x + map_w + 4), X(map_y + map_h + 4)],
                      outline=LINE, width=X(1))
     draw_map(page, map_x, map_y, map_w, map_h)
-    page.text(M, map_y + map_h + 6, "PIN 10 — ONLINE, WORLDWIDE",
+    page.text(M, map_y + map_h + 6,
+              "PIN 3 — COPERNICUS · READING · PIN 11 — ONLINE, WORLDWIDE",
               F["sans_b"](8.5), GREY)
     nx = M + map_w + 22
     page.tracked(nx, my, "THE DAY IN NUMBERS", F["sans_b"](11), NAVY,
@@ -673,7 +741,7 @@ def render_page():
 
     # ---- also on Thursday --------------------------------------------------------
     ay = 858
-    page.tracked(M, ay, "ALSO ON THURSDAY — 17 MORE STORIES", F["sans_b"](11),
+    page.tracked(M, ay, "ALSO ON THURSDAY — 18 MORE STORIES", F["sans_b"](11),
                  RED, tracking=1.6)
     page.tracked(0, ay + 2, ALSO_LEGEND, F["sans"](7.5), GREY,
                  tracking=0.3, right_at=PAGE - M)

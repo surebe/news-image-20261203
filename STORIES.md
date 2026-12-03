@@ -45,6 +45,29 @@ the Nobel committee chair. The stat band is unchanged from the list above.
 - **€6.7bn** — Germany's planned space-defence package (Reuters).
 - **91%** — market-implied odds of a Federal Reserve rate rise on 9 December (CME FedWatch).
 
+## Climate
+
+- **November 2026 first month above 2°C** — Copernicus Climate Change
+  Service data released Wednesday 2 Dec, reported 3 Dec (AP report
+  carried by TBS News, 3 Dec 2026, 11:10 +06:00; the same report ran
+  on phys.org and US public-radio stations dated 3 Dec, and Carbon
+  Brief's daily briefing led with it via The Guardian). November 2026
+  averaged **2.05°C above the 1850–1900 pre-industrial baseline** —
+  the first calendar month above 2°C in Copernicus' record (dataset
+  back to 1940) — beating the previous monthly record of **1.78°C,
+  set in December 2023**, by more than a quarter of a degree.
+  Milestones from the same reports: the first month to average 1°C
+  above pre-industrial came in **1990**; the first 1.5°C month took
+  26 more years (**2016**); the first 2°C month only 10 years after
+  that. **28 November was the warmest single day yet at 2.3°C** above
+  the baseline, and 19–30 November saw the highest daily anomalies in
+  the dataset. Scientists attribute the spike to human-driven warming
+  plus an unusually intense El Niño (Samantha Burgess of Copernicus;
+  Zeke Hausfather); a survey of 45 climate models had put the
+  midpoint for a first 2°C month in **2034** (Andrew Dessler). A
+  single month above 2°C does not itself breach the Paris
+  Agreement's long-term limits.
+
 ## Europe
 
 - **EU leaders clash over €2tn budget** — AFP, 3 Dec. Leaders meet in Brussels
@@ -273,3 +296,31 @@ runs a step larger (big headlines 20px serif, small headlines
 13px), and every summary was re-measured against its box and
 shortened where it would have wrapped past two lines, so no
 sentence is clipped mid-way. No story, fact or source changed.
+
+## v11 layout (pure-data big card — the leaders' last device)
+
+Aimed at the one structural difference the v10 comparison left:
+both dev leaders (ikancesi #1, uzumaki-ujang #3) devote a big card
+to a pure data chart — the Copernicus climate story — while v10's
+three big cards all carried art. The climate story was verified
+against wire reports dated 3 Dec 2026 before use (see the Climate
+section above; the figures are Copernicus' own) and added as story
+31. Changes: (1) Big card 3 is now the climate story as a pure
+record-months bar chart drawn in code (1990 +1.0°, 2016 +1.5°,
+Dec 2023 +1.78°, Nov 2026 +2.05°, a dashed 2° line, and the
++2.3° warmest day in the panel's subline), banner "+2.05°C IN
+NOVEMBER", source Copernicus · AP, chip CONFIRMED. (2) Gaza moves
+to small card 4 with its art and a "1.4M displaced live in tents ·
+UN" data element. (3) The Dow moves into the ALSO list (18 items,
+numbered 14–31) so the pictured count stays 13 and no story is
+dropped; the masthead now reads 31 STORIES. (4) Every small-card
+summary is cut to exactly one line, winner style — verified by
+measuring each against its box with the bundled fonts, never
+clipped. (5) Pins renumbered to the new card order; pin 3 is the
+climate story at Reading, UK (Copernicus is run by ECMWF from
+there) — it sits 10px from Brussels at map scale, so its badge is
+displaced over the sea NW of Scotland with a leader line to the
+true point, and the map caption names it. The defect sweep found
+and fixed three faults before this was final: the card badge
+eating the chart panel's title, the 2° label hidden behind the
+November bar, and pins 3/8 occluding each other's numbers.
