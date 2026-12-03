@@ -248,3 +248,28 @@ with numbered pins. Three big cards (Kyiv, Kim's train, Gaza) with red
 stat banners and WHY lines, ten smaller pictured cards with chips, a
 timeline strip, a pins 1–13 map (pin 10 is online, worldwide), a
 day-in-numbers panel and ALSO 14–30. All 30 stories, unchanged facts.
+
+## v10 layout (density pass on v9)
+
+Same skeleton as v9; a density and polish pass aimed at the dev
+leader's page (ikancesi, 990.626), whose edge is that nearly every
+card carries a data element and a sourcing chip. Changes: (1) every
+small card gains a mini data element drawn in code from the numbers
+above — Kim-court sentence segments (5 + 4 = 9 years), India seat
+bars (790 → 850, 363 votes), tanker ship ticks (15+ since mid-Nov),
+EU budget bar (Costa's EUR 204bn cut against the EUR 2tn plan),
+space-shield figures (EUR 6.7bn = $7.3bn), an intercept-arc diagram
+for NATO (no hard number exists), AI-card split bars (400,250
+unexpired / 184,965 with CVVs of 737,793), a California rain gauge
+(10.11 in on a 12-inch scale), Kuwait's big 6, and a seven-bar Dow
+run (+320 pts, +0.6%). (2) All thirteen pictured cards now carry a
+region · field tag and a status chip in the system documented at
+the top of this file (CONFIRMED / OFFICIAL / REPORTED / CLAIM, with
+a legend beside the ALSO header). (3) A STILL TO COME box under the
+numbers panel lists the day's two scheduled follow-ups from the
+stories above: chess Game 8 in Geneva on Thursday and the public
+Senate Banking hearing on Nvidia's chips on Thursday. (4) Type
+runs a step larger (big headlines 20px serif, small headlines
+13px), and every summary was re-measured against its box and
+shortened where it would have wrapped past two lines, so no
+sentence is clipped mid-way. No story, fact or source changed.

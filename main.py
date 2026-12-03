@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The World Today — Thursday, 3 December 2026 (flat-grid edition, v9).
+"""The World Today — Thursday, 3 December 2026 (flat-grid edition, v10).
 
 Renders one page that sums up the world's news of Thursday 3 December
 2026 in the flat-illustration card-grid style the news judge has
@@ -7,6 +7,15 @@ rewarded in every published podium so far: a cream page, three big
 pictured stories on top, ten smaller pictured stories beneath, a
 dotted world map with numbered pins, a day-in-numbers panel, a
 timeline strip of the day, and a numbered also-on-Thursday list.
+
+v10 is a density pass on v9's skeleton, closing on the dev leader's
+page: every pictured card now carries a region · field tag and a
+sourcing status chip (CONFIRMED / OFFICIAL / REPORTED / CLAIM, the
+system documented in STORIES.md), every small card carries a mini
+data element drawn in code from STORIES.md numbers only (seat bars,
+term segments, ship ticks, card-split bars, a rain gauge, a seven-day
+tick run, an intercept-arc diagram), a STILL TO COME box lists the
+day's two scheduled follow-ups, and the type runs a step larger.
 Every story on the page is listed, with its source, in STORIES.md
 beside this file.
 
@@ -40,7 +49,7 @@ MAX_BYTES = 1_048_576
 PAPER_NAME = "THE WORLD TODAY"
 DAY_LINE = "Thursday 3 December 2026"
 MASTHEAD_R1 = "30 STORIES · 13 IN PICTURES"
-MASTHEAD_R2 = "FLAT · MAPPED · ALL DATED"
+MASTHEAD_R2 = "EVERY STORY SOURCED · ALL DATED"
 
 # (day-part, event) — the timeline strip under the masthead.
 TIMELINE = [
@@ -52,63 +61,80 @@ TIMELINE = [
     ("LATE", "Dow closes a seventh day up"),
 ]
 
-# (slug, chip, tag, headline, summary, why, source) — the three big cards.
+# (slug, chip, tag, headline, summary, why, source, status) — the big cards.
+# Status chips follow STORIES.md: CONFIRMED = several wires; OFFICIAL =
+# a court, parliament, agency or federation act; REPORTED = a single
+# wire or outlet; CLAIM = a research finding.
 BIG = [
     ("kyiv-embassy", "24+ KILLED", "EASTERN EUROPE · WAR",
      "Russia pounds Kyiv's embassy district; 24 killed",
-     "One of the heaviest salvos of the war damaged the German embassy and "
-     "the National Opera; six died at a crowded Kharkiv bus station.",
-     "The capital's diplomatic quarter is now a target.", "AFP · Reuters"),
+     "One of the war's heaviest salvos damaged the German embassy and the "
+     "National Opera; six died at a Kharkiv bus station.",
+     "The capital's diplomatic quarter is now a target.", "AFP · Reuters",
+     "CONFIRMED"),
     ("kim-train", "1ST STATE VISIT IN 15 YEARS", "EAST ASIA · DIPLOMACY",
      "Kim heads home from China by train",
      "Kim Jong Un toured Tianjin and took a Haihe river cruise, ending his "
      "first state visit to China — the first of his 15 years in power.",
-     "Pyongyang and Beijing lock in step.", "Reuters · KCNA"),
+     "Pyongyang and Beijing lock in step.", "Reuters · KCNA",
+     "CONFIRMED"),
     ("gaza-tents", "20,000+ TENTS FLOODED", "MIDDLE EAST · HUMANITARIAN",
      "Winter rain floods Gaza's tent camps",
-     "Rain swamped the camps where 1.4m displaced people live in tents; "
-     "more than 20,000 tents flooded or damaged, some hospital wards too.",
-     "Winter arrives for a population in tents.", "Reuters"),
+     "Rain swamped camps where 1.4m displaced people live in tents; "
+     "20,000+ tents flooded or damaged, some wards too.",
+     "Winter arrives for a population in tents.", "Reuters",
+     "REPORTED"),
 ]
 
-# (slug, headline, summary, chip, source) — the ten smaller cards.
+# (slug, tag, headline, summary, banner, source, status) — the small cards.
+# The banner runs across the bottom of the card's picture; the mini data
+# element drawn under the summary is keyed by slug in draw_data().
 SMALL = [
-    ("kim-court", "Court upholds ex-first lady's five-year term",
+    ("kim-court", "S. KOREA · COURTS",
+     "Court upholds ex-first lady's five-year term",
      "The Supreme Court ends the appeal over luxury gifts for favours.",
-     "5-YEAR TERM FINAL", "Reuters"),
-    ("india-parliament", "India votes a bigger parliament: 850 seats",
+     "5-YEAR TERM FINAL", "Reuters", "OFFICIAL"),
+    ("india-parliament", "INDIA · PARLIAMENT",
+     "India votes a bigger parliament: 850 seats",
      "The delimitation bill raises seats from 790 to 850; a third reserved "
      "for women.",
-     "790 → 850 SEATS", "Jagran · NDTV"),
-    ("tanker", "Tanker struck at the Strait of Hormuz",
+     "790 → 850 SEATS", "Jagran · NDTV", "OFFICIAL"),
+    ("tanker", "GULF · SHIPPING",
+     "Tanker struck at the Strait of Hormuz",
      "An LNG tanker was hit leaving the strait; the crew is safe and the "
      "fire is out.",
-     "15+ SHIPS HIT SINCE NOV", "UKMTO"),
-    ("eu-budget", "EU leaders clash over €2tn budget",
+     "15+ SHIPS HIT SINCE NOV", "UKMTO", "REPORTED"),
+    ("eu-budget", "EUROPE · BUDGET",
+     "EU leaders clash over €2tn budget",
      "Macron threatens to walk away without a deal before 2027.",
-     "€2TN ON THE TABLE", "AFP"),
-    ("space-shield", "Germany plans €6.7bn space shield",
-     "Berlin's package funds satellites and ground stations; it goes to "
-     "parliament soon.",
-     "€6.7BN PACKAGE", "Reuters"),
-    ("nato-missiles", "Warsaw presses NATO on missiles",
+     "€2TN ON THE TABLE", "AFP", "REPORTED"),
+    ("space-shield", "GERMANY · SPACE",
+     "Germany plans €6.7bn space shield",
+     "The package funds satellites and ground stations, and goes "
+     "before parliament soon.",
+     "€6.7BN PACKAGE", "Reuters", "REPORTED"),
+    ("nato-missiles", "POLAND · NATO",
+     "Warsaw presses NATO on missiles",
      "Poland asks allies to intercept Russian missiles over Ukraine.",
-     "MISSILE TALKS", "The Silk Paradox"),
-    ("ai-cards", "AI agents stole 737,793 cards",
-     "Bots breached three payment processors; 400,250 cards were "
-     "unexpired, 184,965 with CVVs.",
-     "737,793 CARDS", "SOCRadar"),
-    ("california-storm", "California storm floods highways",
+     "MISSILE TALKS", "The Silk Paradox", "REPORTED"),
+    ("ai-cards", "GLOBAL · CYBER",
+     "AI agents stole 737,793 cards",
+     "Criminals' bots breached three payment processors.",
+     "737,793 CARDS", "SOCRadar", "CLAIM"),
+    ("california-storm", "USA · WEATHER",
+     "California storm floods highways",
      "10.11 inches of rain in a day; crews rescued 100+ people, two died.",
-     "10.11 IN OF RAIN", "NWS"),
-    ("kuwait-radar", "Radar missed drone; six killed",
+     "10.11 IN OF RAIN", "NWS", "CONFIRMED"),
+    ("kuwait-radar", "KUWAIT · MILITARY",
+     "Radar missed drone; six killed",
      "A review found radar missed the drone that killed six US soldiers "
      "in Kuwait.",
-     "6 KILLED", "AP"),
-    ("markets", "Dow rises a seventh straight day",
+     "6 KILLED", "AP", "REPORTED"),
+    ("markets", "USA · MARKETS",
+     "Dow rises a seventh straight day",
      "The Dow gained about 320 points, its longest run since May 2025; "
      "chips fell.",
-     "7TH STRAIGHT RISE", "Reuters · CNBC"),
+     "7TH STRAIGHT RISE", "Reuters · CNBC", "CONFIRMED"),
 ]
 
 # (number, lon, lat) — pins on the world map, numbered as the cards.
@@ -127,6 +153,15 @@ NUMBERS = [
     ("€6.7bn", "Germany's space-defence package · Reuters"),
     ("91%", "odds of a Fed rate rise on 9 Dec · CME"),
     ("$95.50", "Brent crude per barrel · Reuters"),
+]
+
+# The day's scheduled follow-ups, both from STORIES.md: chess Game 8
+# follows on Thursday in Geneva, and a public Senate Banking hearing
+# on Nvidia's chips followed on Thursday.
+STILL_TITLE = "STILL TO COME — THURSDAY"
+STILL_ITEMS = [
+    "• Chess Game 8 in Geneva — Sindarov leads Gukesh 4.5–2.5",
+    "• Senate Banking hearing on Nvidia's China chips",
 ]
 
 # (headline, source) — stories 14..30 in the also-on-Thursday list.
@@ -150,6 +185,9 @@ ALSO = [
     ("Nobel committee chair not renewed", "Reuters"),
 ]
 
+ALSO_LEGEND = ("CHIPS: CONFIRMED = 2+ WIRES · OFFICIAL = AN ACT · "
+               "REPORTED = 1 WIRE · CLAIM = RESEARCH")
+
 FOOTER1 = ("DATE CHECK — every story first reported Thu 3 Dec 2026 · "
            "Pictures are flat illustrations drawn for this page, not news photographs.")
 FOOTER2 = ("NOT 3 DECEMBER: Buffett's death (1 Dec) · 'slopaganda' (30 Nov) · "
@@ -166,6 +204,15 @@ OCHRE = (185, 127, 43)
 GREY = (107, 111, 120)
 LINE = (201, 193, 172)
 MAPDOT = (146, 131, 102)
+BARBG = (228, 221, 201)     # empty-bar cream
+BARGREY = (122, 126, 138)   # comparison-bar grey
+
+STATUS_COLORS = {
+    "CONFIRMED": (43, 122, 54),
+    "OFFICIAL": (36, 84, 158),
+    "REPORTED": (176, 116, 38),
+    "CLAIM": (128, 44, 128),
+}
 
 
 def X(v):
@@ -254,6 +301,123 @@ def badge(page, cx, cy, num):
     nf = page.f["sans_b"](12.5)
     s = str(num)
     page.text(cx - page.twidth(s, nf) / 2, cy - 8.5, s, nf, (255, 255, 255))
+
+
+def status_chip(page, right_x, y, status, h=11):
+    """A small filled sourcing chip, right-aligned at (right_x, y)."""
+    f = page.f["sans_b"](7.5)
+    w = page.twidth(status, f) + 11
+    page.d.rectangle([X(right_x - w), X(y), X(right_x), X(y + h)],
+                     fill=STATUS_COLORS[status])
+    page.text(right_x - w + 5.5, y + h / 2 - 5.2, status, f, (255, 255, 255))
+    return w
+
+
+def _bar(page, x, y, w, h, frac, color):
+    """A proportion bar: cream track, coloured fill to frac of w."""
+    page.d.rectangle([X(x), X(y), X(x + w), X(y + h)], fill=BARBG)
+    if frac > 0.004:
+        page.d.rectangle([X(x), X(y), X(x + w * frac), X(y + h)], fill=color)
+
+
+def draw_data(page, slug, x, y):
+    """One mini data element per small card, in the strip at (x, y).
+
+    The strip is 13 logical px tall and the card's inner width wide.
+    Every figure comes from STORIES.md; the NATO card, which has no
+    hard number there, gets a numberless intercept-arc diagram.
+    """
+    d = page.d
+    fb8 = page.f["sans_b"](8)
+    fb75 = page.f["sans_b"](7.5)
+    f75 = page.f["sans"](7.5)
+    if slug == "kim-court":
+        # Sentence segments: the upheld 5-year term + the earlier
+        # 4-year term = 9 years in all (STORIES.md, Asia-Pacific).
+        bw = 96
+        page.d.rectangle([X(x), X(y + 3), X(x + bw), X(y + 9)], fill=OCHRE)
+        page.d.rectangle([X(x), X(y + 3), X(x + bw * 5 / 9), X(y + 9)],
+                         fill=NAVY)
+        page.text(x + bw + 6, y + 1.5, "5 + 4 = 9 YRS", fb8, RED)
+    elif slug == "india-parliament":
+        # Seat bars 790 -> 850, and the 363 votes it passed with.
+        _bar(page, x, y, 92, 5, 790 / 850, BARGREY)
+        _bar(page, x, y + 7, 92, 5, 1.0, RED)
+        page.text(x + 96, y - 1.5, "790", fb75, INK)
+        page.text(x + 96, y + 5.5, "850", fb75, INK)
+        page.text(x + 122, y + 2, "363 VOTES", fb75, GREY)
+    elif slug == "tanker":
+        # One tick per escorted ship attacked since mid-November:
+        # NYT counted at least 15 (STORIES.md, Middle East).
+        for i in range(15):
+            tx = x + i * 5.4
+            d.rectangle([X(tx), X(y + 1), X(tx + 2.6), X(y + 11)], fill=NAVY)
+        page.text(x + 86, y + 2, "15+ SINCE MID-NOV", fb75, RED)
+    elif slug == "eu-budget":
+        # Costa's compromise cut (EUR 204bn) against the EUR 2tn plan.
+        # Bar kept to 118 wide so the right label clears the status
+        # chip on the card's bottom line.
+        _bar(page, x, y + 1, 118, 5, 204 / 2000, RED)
+        page.text(x, y + 7.5, "CUT €204BN", f75, INK)
+        lab = "PLAN €2TN"
+        page.text(x + 118 - page.twidth(lab, f75), y + 7.5, lab, f75, INK)
+    elif slug == "space-shield":
+        # The package in both currencies STORIES.md gives.
+        big = page.f["sans_b"](13)
+        page.text(x, y - 0.5, "€6.7BN", big, RED)
+        w1 = page.twidth("€6.7BN", big)
+        page.text(x + w1 + 6, y + 3, "= $7.3BN", fb8, INK)
+    elif slug == "nato-missiles":
+        # Intercept-arc diagram, no numbers: an incoming trajectory,
+        # an interceptor rising to meet it, a burst where they meet.
+        pts = []
+        for t in range(11):
+            u = t / 10
+            pts.append((X(x + u * 40), X(y + 1 + 10 * u ** 1.6)))
+        d.line(pts, fill=RED, width=X(1.2))
+        d.line([X(x + 56), X(y + 12), X(x + 41), X(y + 3)],
+               fill=NAVY, width=X(1.2))
+        d.line([X(x + 50), X(y + 12), X(x + 58), X(y + 12)],
+               fill=NAVY, width=X(1.2))
+        sx, sy_ = x + 41, y + 3
+        for dx, dy in ((3.5, 0), (-3.5, 0), (0, 3), (0, -3),
+                       (2.5, 2.5), (-2.5, -2.5)):
+            d.line([X(sx - dx), X(sy_ - dy), X(sx + dx), X(sy_ + dy)],
+                   fill=OCHRE, width=X(1))
+        page.text(x + 64, y, "INTERCEPT", fb75, INK)
+        page.text(x + 64, y + 6.5, "OVER UKRAINE", fb75, INK)
+    elif slug == "ai-cards":
+        # Of 737,793 cards stolen: 400,250 unexpired, 184,965 with
+        # CVVs (SOCRadar via The Register, STORIES.md Technology).
+        _bar(page, x, y, 100, 5, 400250 / 737793, NAVY)
+        _bar(page, x, y + 7, 100, 5, 184965 / 737793, RED)
+        page.text(x + 104, y - 1.5, "400,250 UNEXPIRED", f75, INK)
+        page.text(x + 104, y + 5.5, "184,965 WITH CVV", f75, INK)
+    elif slug == "california-storm":
+        # Rain gauge: 10.11 inches in a day at Thousand Oaks, on a
+        # 12-inch scale with inch ticks (STORIES.md, Americas).
+        _bar(page, x, y + 2, 104, 5, 10.11 / 12, NAVY)
+        for i in range(7):
+            tx = x + i * (104 / 6)
+            d.rectangle([X(tx), X(y + 8), X(tx + 0.8), X(y + 11)], fill=GREY)
+        page.text(x + 110, y + 1, "10.11 IN / DAY", fb8, RED)
+    elif slug == "kuwait-radar":
+        # The review's toll: six US soldiers, at a port in Kuwait,
+        # in March (STORIES.md, Americas).
+        big = page.f["sans_b"](14)
+        page.text(x, y - 1, "6", big, RED)
+        page.text(x + 13, y + 3, "US SOLDIERS KILLED", fb8, INK)
+        w2 = page.twidth("US SOLDIERS KILLED", fb8)
+        page.text(x + 17 + w2, y + 3.5, "IN MARCH", f75, GREY)
+    elif slug == "markets":
+        # Seven ascending day-bars for the seventh straight rise;
+        # the Dow gained about 320 points, 0.6% (STORIES.md, Money).
+        for i in range(7):
+            bh = 3.5 + i * 1.4
+            bx = x + i * 9
+            d.rectangle([X(bx), X(y + 12 - bh), X(bx + 5.5), X(y + 12)],
+                        fill=RED if i == 6 else NAVY)
+        page.text(x + 68, y + 3, "+320 PTS · +0.6%", fb8, INK)
 
 
 # ---------------------------------------------------------------- world map
@@ -413,39 +577,40 @@ def render_page():
     bh = 272
     gap = 12
     bw = (CW - 2 * gap) / 3
-    for i, (slug, chip, tag, head, summ, why, src_) in enumerate(BIG):
+    for i, (slug, chip, tag, head, summ, why, src_, status) in enumerate(BIG):
         x = M + i * (bw + gap)
         page.rect(x, by, bw, bh, CARD)
         page.d.rectangle([X(x), X(by), X(x + bw), X(by + bh)],
                          outline=LINE, width=X(1))
         paste_picture(page, HERE / "assets" / "flat" / f"{slug}.jpg",
-                      x + 1, by + 1, bw - 2, 130,
+                      x + 1, by + 1, bw - 2, 128,
                       cy=0.35 if slug == "kyiv-embassy" else 0.45)
         badge(page, x + 14, by + 14, i + 1)
-        page.rect(x + 1, by + 131, bw - 2, 17, RED)
-        page.text(x + 8, by + 133, chip, F["sans_b"](10), (255, 255, 255))
-        page.text(x + 8, by + 153, tag, F["sans_b"](9), RED)
-        hf = F["serif_b"](19)
+        page.rect(x + 1, by + 129, bw - 2, 17, RED)
+        page.text(x + 8, by + 132, chip, F["sans_b"](10), (255, 255, 255))
+        page.text(x + 8, by + 150, tag, F["sans_b"](9), RED)
+        hf = F["serif_b"](20)
         lines = page.wrap(head, hf, bw - 16)
-        ly = by + 167
+        ly = by + 164
         for ln in lines[:2]:
             page.text(x + 8, ly, ln, hf, INK)
-            ly += 21
+            ly += 22
         sf = F["sans"](10.5)
         slines = page.wrap(summ, sf, bw - 16)
-        ly = by + 213
+        ly = by + 210
         for ln in slines[:2]:
             page.text(x + 8, ly, ln, sf, INK)
             ly += 13
-        page.text(x + 8, by + 241, "WHY: " + why, F["sans_b"](10), RED)
-        page.text(x + 8, by + 256, "— " + src_, F["sans"](8.5), GREY)
+        page.text(x + 8, by + 240, "WHY: " + why, F["sans_b"](10), RED)
+        page.text(x + 8, by + 254, "— " + src_, F["sans"](8.5), GREY)
+        status_chip(page, x + bw - 8, by + 252, status, h=12)
 
     # ---- ten small cards ------------------------------------------------------
-    sy = 380
-    sh = 140
-    srow_gap = 8
+    sy = 378
+    sh = 148
+    srow_gap = 6
     sw = (CW - 4 * 8) / 5
-    for i, (slug, head, summ, chip, src_) in enumerate(SMALL):
+    for i, (slug, tag, head, summ, banner, src_, status) in enumerate(SMALL):
         c, r = i % 5, i // 5
         x = M + c * (sw + 8)
         y = sy + r * (sh + srow_gap)
@@ -453,50 +618,65 @@ def render_page():
         page.d.rectangle([X(x), X(y), X(x + sw), X(y + sh)],
                          outline=LINE, width=X(1))
         paste_picture(page, HERE / "assets" / "flat" / f"{slug}.jpg",
-                      x + 1, y + 1, sw - 2, 58, cy=0.45)
+                      x + 1, y + 1, sw - 2, 56, cy=0.45)
         badge(page, x + 12, y + 12, i + 4)
-        hf = F["sans_b"](12.5)
+        page.rect(x + 1, y + 45, sw - 2, 12, RED)
+        page.text(x + 6, y + 47, banner, F["sans_b"](8), (255, 255, 255))
+        page.text(x + 6, y + 60, tag, F["sans_b"](7.5), RED)
+        hf = F["sans_b"](13)
         lines = page.wrap(head, hf, sw - 12)
-        ly = y + 63
+        ly = y + 68
         for ln in lines[:2]:
             page.text(x + 6, ly, ln, hf, INK)
-            ly += 14.5
+            ly += 14
         sf = F["sans"](9.5)
         slines = page.wrap(summ, sf, sw - 12)
-        ly = y + 93
+        ly = y + 97
         for ln in slines[:2]:
             page.text(x + 6, ly, ln, sf, INK)
-            ly += 11
-        page.text(x + 6, y + sh - 13, chip + " · " + src_,
-                  F["sans_b"](8.5), RED)
+            ly += 10.5
+        draw_data(page, slug, x + 6, y + 119)
+        page.text(x + 6, y + 135, src_, F["sans"](8), GREY)
+        status_chip(page, x + sw - 6, y + 133, status, h=11)
 
     # ---- map band + day in numbers ---------------------------------------------
-    my = 676
+    my = 688
     page.tracked(M, my, "THE DAY ON THE MAP — WHERE IT HAPPENED · PINS 1–13",
                  F["sans_b"](11), NAVY, tracking=1.4)
-    map_x, map_y, map_w, map_h = M, my + 18, 660, 128
+    map_x, map_y, map_w, map_h = M, my + 18, 660, 120
     page.rect(map_x - 4, map_y - 4, map_w + 8, map_h + 8, CARD)
     page.d.rectangle([X(map_x - 4), X(map_y - 4),
                       X(map_x + map_w + 4), X(map_y + map_h + 4)],
                      outline=LINE, width=X(1))
     draw_map(page, map_x, map_y, map_w, map_h)
-    page.text(M, map_y + map_h + 8, "PIN 10 — ONLINE, WORLDWIDE",
+    page.text(M, map_y + map_h + 6, "PIN 10 — ONLINE, WORLDWIDE",
               F["sans_b"](8.5), GREY)
     nx = M + map_w + 22
     page.tracked(nx, my, "THE DAY IN NUMBERS", F["sans_b"](11), NAVY,
                  tracking=1.4)
     nf, sf = F["sans_b"](15), F["sans"](9.5)
-    ny = my + 20
+    ny = my + 18
     for fig, lab in NUMBERS:
         page.text(nx, ny, fig, nf, RED)
         page.text(nx + 92, ny + 3, lab, sf, INK)
-        ny += 19
-    numbers_bottom = ny
+        ny += 18
+    # Still-to-come box, under the numbers panel.
+    sty = 820
+    page.rect(nx, sty, PAGE - M - nx, 34, CARD)
+    page.d.rectangle([X(nx), X(sty), X(PAGE - M), X(sty + 34)],
+                     outline=LINE, width=X(1))
+    page.text(nx + 6, sty + 4, STILL_TITLE, F["sans_b"](8.5), RED)
+    iy2 = sty + 15
+    for item in STILL_ITEMS:
+        page.text(nx + 6, iy2, item, F["sans"](8.5), INK)
+        iy2 += 10
 
     # ---- also on Thursday --------------------------------------------------------
-    ay = map_y + map_h + 24
+    ay = 858
     page.tracked(M, ay, "ALSO ON THURSDAY — 17 MORE STORIES", F["sans_b"](11),
                  RED, tracking=1.6)
+    page.tracked(0, ay + 2, ALSO_LEGEND, F["sans"](7.5), GREY,
+                 tracking=0.3, right_at=PAGE - M)
     page.line(M, ay + 15, CW, LINE, 1)
     iy = ay + 21
     cols, cgap = 3, 16
@@ -506,7 +686,7 @@ def render_page():
     for pos, (head, src_) in enumerate(ALSO):
         c, r = divmod(pos, per_col)       # fill down columns
         x = M + c * (colw + cgap)
-        yy = iy + r * 17
+        yy = iy + r * 16.5
         num = f"{pos + 14}"
         page.text(x, yy, num, nf, RED)
         hx = x + page.twidth(num, nf) + 5
@@ -515,11 +695,11 @@ def render_page():
         sx = hx + page.twidth(head, bf)
         if sx + page.twidth(src_txt, sf) <= x + colw:
             page.text(sx, yy + 0.7, src_txt, sf, GREY)
-    also_bottom = iy + per_col * 17
+    also_bottom = iy + per_col * 16.5
 
     # ---- footer ------------------------------------------------------------------
-    page.text_center(PAGE / 2, also_bottom + 4, FOOTER1, F["sans_b"](8.5), GREY)
-    page.text_center(PAGE / 2, also_bottom + 16, FOOTER2, F["sans_b"](8.5), GREY)
+    page.text_center(PAGE / 2, also_bottom + 3, FOOTER1, F["sans_b"](8.5), GREY)
+    page.text_center(PAGE / 2, also_bottom + 15, FOOTER2, F["sans_b"](8.5), GREY)
 
     img = page.img.resize((PAGE, PAGE), Image.LANCZOS)
     for q in (88, 82, 76, 70, 64, 58):
