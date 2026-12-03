@@ -66,6 +66,7 @@ COLUMNS = [
             ("eu-budget", "EU leaders clash over €2tn budget", "Macron sets a 31 December deadline in Brussels"),
             ("space-shield", "Germany plans \u20ac6.7bn space shield", "Berlin to fund Bundeswehr defences in orbit"),
             ("nato-missiles", "Warsaw presses NATO on missiles", "Poland wants Russian missiles downed over Ukraine"),
+            ("britain", "Britain sanctions satellite firms", "UK targets five firms building satellites"),
         ]),
         ("MIDDLE EAST", [
             ("gaza", "Rain floods 20,000 Gaza tents", "Hospital wards swamped; 1.4m live in tents"),
@@ -85,6 +86,7 @@ COLUMNS = [
             ("ar15-court", "Justices doubt AR-15 bans", "Supreme Court leans against state rifle bans"),
             ("kuwait-radar", "Radar missed drone that killed six", "US review faults Kuwait port's defences"),
             ("epstein-mansion", "Epstein estate to pay $35m", "Judge approves settlement with accusers"),
+            ("brazil", "Brazil's economy shrinks 0.4%", "First contraction in five years, IBGE says"),
         ]),
     ],
     [
@@ -460,7 +462,7 @@ def render_page():
                         btxt = btxt[:-1]
                     btxt += "…"
                 page.text(tx, cy + len(hlines) * 12 + 2, btxt, F["serif"](10), (52, 52, 56))
-                cy += 38
+                cy += 37
 
     # footer
     page.line(M, 965, CW, INK, 1.6)
