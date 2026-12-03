@@ -441,13 +441,13 @@ def render_page():
                         fill=FAINT, width=X(0.9))
         for gi, (desk, items) in enumerate(desks):
             if gi:
-                cy += 5
+                cy += 3
             page.tracked(cx, cy, desk, F["sans_b"](12), ACCENT, tracking=1.8)
             page.line(cx, cy + 16.5, col_w, INK, 1.1)
             cy += 19
             for thumb, head, body in items:
                 tpath = f"thumbs/{thumb}.jpg" if thumb not in ("gaza", "california", "markets") else f"{thumb}.jpg"
-                paste_photo(page, tpath, cx, cy, 72, 38)
+                paste_photo(page, tpath, cx, cy, 72, 34)
                 tx = cx + 80
                 tw = col_w - 80
                 hlines = page.wrap(head, F["serif_b"](12), tw)[:2]
@@ -460,13 +460,13 @@ def render_page():
                         btxt = btxt[:-1]
                     btxt += "…"
                 page.text(tx, cy + len(hlines) * 12 + 2, btxt, F["serif"](10), (52, 52, 56))
-                cy += 41
+                cy += 38
 
     # footer
-    page.line(M, 962, CW, INK, 1.6)
-    page.text(M, 970, FOOTER_1, F["sans_b"](10.5))
-    page.text(M, 985, FOOTER_2, F["sans"](10), GREY)
-    page.text_right(PAGE - M, 970, "No. 337", F["sans_b"](10.5), GREY)
+    page.line(M, 965, CW, INK, 1.6)
+    page.text(M, 973, FOOTER_1, F["sans_b"](10.5))
+    page.text(M, 988, FOOTER_2, F["sans"](10), GREY)
+    page.text_right(PAGE - M, 973, "No. 337", F["sans_b"](10.5), GREY)
 
     img = page.img.resize((PAGE, PAGE), Image.LANCZOS)
     for q in (92, 90, 88, 85, 82, 80, 76):
