@@ -59,44 +59,47 @@ STATS = [
 TICKER = ("GOLD $3,692 +1.8%  ·  BITCOIN $59,650 -1.4%  ·  S&P 500 7,403.9  ·  "
           "NIKKEI 60,633 +0.5%  ·  USD/JPY 160.8  ·  EUR/USD 1.0823")
 
-# (desk, [(headline, one line), ...]) — three columns of desks.
+# (desk, [(thumb, headline, one line), ...]) — three columns of desks.
 COLUMNS = [
     [
         ("EUROPE", [
-            ("EU leaders clash over €2tn budget", "Macron sets a 31 December deadline in Brussels"),
-            ("Germany plans €6.7bn space shield", "Berlin to fund Bundeswehr defences in orbit"),
-            ("Warsaw presses NATO on missiles", "Poland wants Russian missiles downed over Ukraine"),
+            ("eu-budget", "EU leaders clash over €2tn budget", "Macron sets a 31 December deadline in Brussels"),
+            ("space-shield", "Germany plans \u20ac6.7bn space shield", "Berlin to fund Bundeswehr defences in orbit"),
+            ("nato-missiles", "Warsaw presses NATO on missiles", "Poland wants Russian missiles downed over Ukraine"),
         ]),
         ("MIDDLE EAST", [
-            ("Israel seals Gaza 'Yellow Line'", "Barrier finished; two Hamas commanders killed"),
-            ("Settler outposts demolished", "Army tears down six in rare West Bank move"),
-            ("Tanker struck leaving Hormuz", "Iran threatens Gulf oil terminals in reply"),
+            ("gaza", "Rain floods 20,000 Gaza tents", "Hospital wards swamped; 1.4m live in tents"),
+            ("yellow-line", "Israel seals Gaza 'Yellow Line'", "Barrier finished; two Hamas commanders killed"),
+            ("outposts", "Settler outposts demolished", "Army tears down six in rare West Bank move"),
+            ("tanker", "Tanker struck leaving Hormuz", "Iran threatens Gulf oil terminals in reply"),
         ]),
     ],
     [
         ("ASIA-PACIFIC", [
-            ("Kim tours Tianjin, heads home", "First China state visit ends with river cruise"),
-            ("Ex-first lady's jail term stands", "Kim Keon Hee's total reaches nine years"),
-            ("India votes a bigger parliament", "Lok Sabha backs 850 seats, a third for women"),
+            ("kim-visit", "Kim tours Tianjin, heads home", "First China state visit ends with river cruise"),
+            ("first-lady", "Ex-first lady's jail term stands", "Kim Keon Hee's total reaches nine years"),
+            ("india-parliament", "India votes a bigger parliament", "Lok Sabha backs 850 seats, a third for women"),
         ]),
         ("AMERICAS", [
-            ("Justices doubt AR-15 bans", "Supreme Court leans against state rifle bans"),
-            ("Radar missed drone that killed six", "US review faults Kuwait port's defences"),
-            ("Epstein estate to pay $35m", "Judge approves settlement with accusers"),
+            ("california", "El Ni\u00f1o storm drowns California", "10.11 inches of rain at Thousand Oaks; two dead"),
+            ("ar15-court", "Justices doubt AR-15 bans", "Supreme Court leans against state rifle bans"),
+            ("kuwait-radar", "Radar missed drone that killed six", "US review faults Kuwait port's defences"),
+            ("epstein-mansion", "Epstein estate to pay $35m", "Judge approves settlement with accusers"),
         ]),
     ],
     [
         ("MONEY", [
-            ("Salesforce sinks 11% on outlook", "Snowflake jumps 7% on a revenue beat"),
-            ("Asian stocks gain a sixth day", "Kospi climbs 1%; Seoul passes record budget"),
+            ("markets", "Dow rises a seventh straight day", "Up 320 points as chip shares slide"),
+            ("salesforce", "Salesforce sinks 11% on outlook", "Snowflake jumps 7% on a revenue beat"),
+            ("asian-stocks", "Asian stocks gain a sixth day", "Kospi climbs 1%; Seoul passes record budget"),
         ]),
         ("TECHNOLOGY", [
-            ("Huang grilled over diverted chips", "Nvidia chief faces Congress on China chips"),
-            ("AI agents steal 737,793 cards", "Three payment processors breached for $230"),
+            ("huang-hearing", "Huang grilled over diverted chips", "Nvidia chief faces Congress on China chips"),
+            ("ai-cards", "AI agents steal 737,793 cards", "Three payment processors breached for $230"),
         ]),
         ("SPORT", [
-            ("Sindarov holds Gukesh in Geneva", "Game 7 drawn; challenger leads 4.5–2.5"),
-            ("Barnes brace sinks Man United", "Newcastle win 2–1, a third straight loss"),
+            ("chess", "Sindarov holds Gukesh in Geneva", "Game 7 drawn; challenger leads 4.5\u20132.5"),
+            ("football", "Barnes brace sinks Man United", "Newcastle win 2\u20131, a third straight loss"),
         ]),
     ],
 ]
@@ -426,25 +429,9 @@ def render_page():
     page.line(M, y, CW, FAINT, 0.9)
     y += 7
 
-    # secondary photo stories — three more pictures under the lead
+    # story columns — every brief carries its own picture
     gutter = 22
     col_w = (CW - gutter * 2) / 3
-    photos = [
-        ("gaza.jpg", "Rain floods 20,000 Gaza tents",
-         "Hospital wards swamped; 1.4m live in tents"),
-        ("california.jpg", "El Niño storm drowns California",
-         "10.11 inches of rain at Thousand Oaks; two dead"),
-        ("markets.jpg", "Dow rises a seventh straight day",
-         "Up 320 points as chip shares slide"),
-    ]
-    for i, (fn, head, body) in enumerate(photos):
-        px = M + i * (col_w + gutter)
-        paste_photo(page, fn, px, y, col_w, 84)
-        page.text(px, y + 88, head, F["serif_b"](13))
-        page.text(px, y + 101.5, body, F["serif"](11), (52, 52, 56))
-    y += 126
-
-    # story columns
     top = y
     for ci, desks in enumerate(COLUMNS):
         cx = M + ci * (col_w + gutter)
@@ -458,10 +445,22 @@ def render_page():
             page.tracked(cx, cy, desk, F["sans_b"](12), ACCENT, tracking=1.8)
             page.line(cx, cy + 16.5, col_w, INK, 1.1)
             cy += 19
-            for head, body in items:
-                page.text(cx, cy, head, F["serif_b"](13))
-                page.text(cx, cy + 13.5, body, F["serif"](11), (52, 52, 56))
-                cy += 24
+            for thumb, head, body in items:
+                tpath = f"thumbs/{thumb}.jpg" if thumb not in ("gaza", "california", "markets") else f"{thumb}.jpg"
+                paste_photo(page, tpath, cx, cy, 72, 38)
+                tx = cx + 80
+                tw = col_w - 80
+                hlines = page.wrap(head, F["serif_b"](12), tw)[:2]
+                for j, hl in enumerate(hlines):
+                    page.text(tx, cy + j * 12, hl, F["serif_b"](12))
+                blines = page.wrap(body, F["serif"](10), tw)
+                btxt = blines[0] if blines else ""
+                if len(blines) > 1:
+                    while page.d.textlength(btxt + "…", font=F["serif"](10)) / SS > tw and btxt:
+                        btxt = btxt[:-1]
+                    btxt += "…"
+                page.text(tx, cy + len(hlines) * 12 + 2, btxt, F["serif"](10), (52, 52, 56))
+                cy += 41
 
     # footer
     page.line(M, 962, CW, INK, 1.6)
