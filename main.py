@@ -4,9 +4,9 @@
 Renders one page that sums up the world's news of Thursday 3 December
 2026 in a dark, cinematic poster style: a full-bleed panorama of the
 Kyiv strikes under the masthead, a red "THE DAY IN BRIEF" band, a film
-strip of four pictured stories, six dark headline tiles, a "more from
-Thursday" line carrying the remaining stories, and the date-check
-footer. It writes the page to $MAKEFUN_OUTPUT_DIR/entry.png (a JPEG
+strip of four pictured stories, six dark headline tiles, a structured
+also-on-Thursday list carrying the remaining nineteen stories, and
+the date-check footer. It writes the page to $MAKEFUN_OUTPUT_DIR/entry.png (a JPEG
 under the entry.png name, within the gate's limits of 1 MiB and
 1024x1024). Every story on the page is listed, with its source, in
 STORIES.md beside this file.
@@ -74,16 +74,28 @@ TILES = [
      "Three payment processors breached · SOCRADAR"),
 ]
 
-# Stories 12..30, carried in the "more from Thursday" paragraph.
-MORE = ("Chess: Sindarov leads Gukesh 4.5–2.5 · US justices doubt AR-15 bans · "
-        "Epstein estate $35m deal OK'd · Britain sanctions satellite firms · "
-        "Israel completes Yellow Line · Six settler outposts demolished · "
-        "Radar missed drone, six killed · Brazil economy shrinks 0.4% · "
-        "Trump clears Syria aid · Yen past 160 per dollar · Tata's Air India "
-        "plan · Dow up a 7th day · Salesforce sinks 11% · Asian stocks up a "
-        "6th day · Bitcoin below $60,000 · Huang grilled on China chips · "
-        "Barnes brace sinks Man Utd · India–NZ Test drawn · Nobel chair not "
-        "renewed")
+# (headline, source) — stories 12..30 in the also-on-Thursday list.
+ALSO = [
+    ("Sindarov holds Gukesh, leads 4.5–2.5", "ANI · FIDE"),
+    ("Justices doubt AR-15 bans", "AP · Bloomberg Law"),
+    ("Epstein estate's $35m deal OK'd", "Reuters"),
+    ("Britain sanctions satellite firms", "Le Monde"),
+    ("Israel completes Yellow Line", "IDF"),
+    ("Six settler outposts demolished", "Reuters"),
+    ("Radar missed drone, six killed", "AP"),
+    ("Brazil's economy shrinks 0.4%", "IBGE"),
+    ("Trump clears Syria military aid", "Reuters"),
+    ("Yen weakens past 160 per dollar", "Reuters"),
+    ("Tata's Rs 11,500cr Air India plan", "Jagran"),
+    ("Dow rises a seventh straight day", "Reuters"),
+    ("Salesforce sinks 11% on outlook", "CNBC"),
+    ("Asian stocks gain a sixth day", "Reuters"),
+    ("Bitcoin slips below $60,000", "Reports"),
+    ("Huang grilled over China chips", "Reuters"),
+    ("Barnes brace sinks Man Utd 2–1", "Reports"),
+    ("India–NZ Test drawn, series shared", "Reports"),
+    ("Nobel committee chair not renewed", "Reuters"),
+]
 
 FOOTER = ("DATE CHECK — every story first reported Thu 3 Dec 2026 · "
           "Pictures are drawn scenes in a photographic style, not news photographs.")
@@ -199,12 +211,12 @@ def render_page():
 
     # ---- the day in brief band ---------------------------------------------
     band_y = hero_h
-    page.rect(0, band_y, PAGE, 46, RED)
-    page.text_center(PAGE / 2, band_y + 8, "THE DAY IN BRIEF",
+    page.rect(0, band_y, PAGE, 42, RED)
+    page.text_center(PAGE / 2, band_y + 6, "THE DAY IN BRIEF",
                      F["sans_b"](25), (255, 255, 255))
 
     # ---- film strip: four pictured stories ----------------------------------
-    fy = band_y + 56
+    fy = band_y + 52
     gap = 10
     fw = (CW - 3 * gap) / 4
     fh = 157
@@ -229,39 +241,52 @@ def render_page():
     ty = film_bottom + 8
     tgap = 10
     tw = (CW - tgap) / 2
-    th = 68
+    th = 58
     for i, (slug, head, sub) in enumerate(TILES):
         c, r = i % 2, i // 2
-        x, y = M + c * (tw + tgap), ty + r * (th + 6)
+        x, y = M + c * (tw + tgap), ty + r * (th + 5)
         page.rect(x, y, tw, th, PANEL)
         page.d.rectangle([X(x), X(y), X(x + tw), X(y + th)],
                          outline=PANEL_LINE, width=X(1))
         paste_picture(page, HERE / "assets" / "hd" / f"{slug}.jpg",
-                      x + 1, y + 1, 99, 66)
-        badge(page, x + 13, y + 13, i + 6)
-        tx = x + 112
-        hf = F["sans_b"](16)
-        lines = page.wrap(head, hf, tw - 124)
-        ly = y + 8 if len(lines) > 1 else y + 14
+                      x + 1, y + 1, 87, 56)
+        badge(page, x + 12, y + 12, i + 6)
+        tx = x + 99
+        hf = F["sans_b"](15)
+        lines = page.wrap(head, hf, tw - 111)
+        ly = y + 6 if len(lines) > 1 else y + 12
         for ln in lines:
             page.text(tx, ly, ln, hf, WHITE)
-            ly += 19
-        page.text(tx, y + th - 17, sub, F["sans"](10), SUB)
-    tiles_bottom = ty + 3 * th + 2 * 6
+            ly += 17.5
+        page.text(tx, y + th - 15, sub, F["sans"](9.5), SUB)
+    tiles_bottom = ty + 3 * th + 2 * 5
 
-    # ---- more from Thursday ---------------------------------------------------
-    my = tiles_bottom + 10
-    page.tracked(M, my, "MORE FROM THURSDAY", F["sans_b"](11.5), OCHRE,
-                 tracking=1.8)
-    mf = F["sans"](9.5)
-    lines = page.wrap(MORE, mf, CW)
-    ly = my + 16
-    for ln in lines:
-        page.text(M, ly, ln, mf, SUB)
-        ly += 12
+    # ---- also on Thursday: the remaining stories, as a readable list ------
+    ay = tiles_bottom + 9
+    page.tracked(M, ay, "ALSO ON THURSDAY — 19 MORE STORIES", F["sans_b"](11.5),
+                 OCHRE, tracking=1.8)
+    page.rect(M, ay + 16, CW, 1.2, PANEL_LINE)
+    iy = ay + 22
+    cols, cgap = 3, 16
+    colw = (CW - (cols - 1) * cgap) / cols
+    per_col = (len(ALSO) + cols - 1) // cols
+    nf, bf, sf = F["sans_b"](10.5), F["sans_b"](10.5), F["sans"](9.5)
+    for pos, (head, src_) in enumerate(ALSO):
+        c, r = divmod(pos, per_col)       # fill down columns
+        x = M + c * (colw + cgap)
+        yy = iy + r * 13
+        num = f"{pos + 12}"
+        page.text(x, yy, num, nf, (235, 90, 80))
+        hx = x + page.twidth(num, nf) + 5
+        page.text(hx, yy, head, bf, WHITE)
+        src_txt = " — " + src_
+        sx = hx + page.twidth(head, bf)
+        if sx + page.twidth(src_txt, sf) <= x + colw:
+            page.text(sx, yy + 0.7, src_txt, sf, SUB)
+    also_bottom = iy + per_col * 13
 
     # ---- footer ------------------------------------------------------------------
-    page.text_center(PAGE / 2, ly + 4, FOOTER, F["sans_b"](8.5), SUB)
+    page.text_center(PAGE / 2, also_bottom + 3, FOOTER, F["sans_b"](8.5), SUB)
 
     img = page.img.resize((PAGE, PAGE), Image.LANCZOS)
     for q in (88, 82, 76, 70, 64, 58):

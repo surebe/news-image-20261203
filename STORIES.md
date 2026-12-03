@@ -212,3 +212,12 @@ California), six dark tiles (Kim court, India, EU budget, space
 shield, NATO, AI cards), and a MORE FROM THURSDAY paragraph carrying
 the other 19 stories — 30 stories in all, 11 in pictures. No story,
 fact or source changed.
+
+## v8 layout (dark edition, minus fixed)
+
+Same dark cinematic model as v7, with its one weak point repaired:
+the 19 remaining stories move out of the small-print paragraph into
+a structured ALSO ON THURSDAY list (numbered 12–30, bold headlines,
+sources, three columns) like the dev leader's — the tiles slimmed
+slightly to pay for the room. All 30 stories are now presented
+readably: 11 in pictures, 19 in the list.
