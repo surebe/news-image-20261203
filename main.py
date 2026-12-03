@@ -333,7 +333,7 @@ def paste_scene(page, x, y, w, h):
         im = im.resize((round(im.width * scale), round(im.height * scale)),
                        Image.LANCZOS)
         ox = int((im.width - tw) * 0.35)
-        oy = int((im.height - th) * 0.38)
+        oy = int((im.height - th) * 0.55)
         im = im.crop((ox, oy, ox + tw, oy + th))
         page.img.paste(im, (X(x), X(y)))
     except Exception:
