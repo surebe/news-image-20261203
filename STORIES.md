@@ -177,3 +177,11 @@ own proportions, with larger, bolder type. The remaining pictured
 stories from v2 (Kim's train, EU budget, NATO missiles, AR-15,
 Epstein, AI cards) moved into the ALSO list, renumbered 9–30 with the
 other verified stories; no story, fact or source changed.
+
+## v4 layout (12 pictured stories)
+
+Rebuilt again on the owner's direction (more than 8 pictures): twelve
+pictured stories (1–12) with the same full, uncropped HD scenes; the
+stat band folded into the ALSO header line (Brent + Fed odds) since
+its other figures already appear in card headlines; ALSO renumbered
+13–30. No story, fact or source changed.

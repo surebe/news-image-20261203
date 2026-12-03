@@ -2,11 +2,11 @@
 """The World Today — Thursday, 3 December 2026 (HD picture edition).
 
 Renders one page that sums up the world's news of Thursday 3 December
-2026 as eight numbered story cards — each with a full, uncropped HD
+2026 as twelve numbered story cards — each with a full, uncropped HD
 picture in a photographic style, a bold headline, a summary, a source
-and a status chip — over a stat band and an "also on Thursday" list,
-and writes it to $MAKEFUN_OUTPUT_DIR/entry.png (a JPEG under the
-entry.png name, within the gate's limits of 1 MiB and 1024x1024).
+and a status chip — over an "also on Thursday" list and the date-check
+footer, and writes it to $MAKEFUN_OUTPUT_DIR/entry.png (a JPEG under
+the entry.png name, within the gate's limits of 1 MiB and 1024x1024).
 Every story on the page is listed, with its source, in STORIES.md
 beside this file.
 
@@ -37,66 +37,68 @@ MAX_BYTES = 1_048_576
 
 PAPER_NAME = "THE WORLD TODAY"
 DAY_LINE = "Thursday 3 December 2026"
-MASTHEAD_R1 = "30 STORIES · 8 IN PICTURES"
+MASTHEAD_R1 = "30 STORIES · 12 IN PICTURES"
 MASTHEAD_R2 = "SEVEN SECTIONS · ONE DAY"
+ALSO_NOTE = "BRENT $95.50 · 91% ODDS OF A FED RISE, 9 DEC"
 
-# (slug, tag, headline, summary, source, chip) — pictured stories 1..8.
+# (slug, tag, headline, summary, source, chip) — pictured stories 1..12.
 # Pictures are shown whole: each is drawn into a 3:2 frame that matches
 # the picture's own proportions, never cropped.
 CARDS = [
     ("kyiv-embassy", "EUROPE · WAR",
      "Russia pounds Kyiv's embassy district",
-     "Drones and missiles hit the historic centre; German embassy and "
-     "Opera damaged, 24+ killed.",
+     "Missiles hit the historic centre; embassy damaged, 24+ killed.",
      "REUTERS · AFP", "CONFIRMED"),
     ("kim-court", "EAST ASIA · JUSTICE",
      "Court upholds ex-first lady's five-year term",
-     "Kim Keon Hee's five-year term for luxury gifts upheld; nine years "
-     "in all with an earlier term.",
+     "Kim Keon Hee's term for luxury gifts upheld; nine years in all.",
      "REUTERS", "OFFICIAL"),
+    ("kim-train", "EAST ASIA · DIPLOMACY",
+     "Kim Jong Un heads home after first China state visit",
+     "Tianjin tour ends the first state visit of his 15 years in power.",
+     "REUTERS", "REPORTED"),
     ("gaza-tents", "MIDDLE EAST · HUMANITARIAN",
      "Rain floods 20,000+ Gaza tents",
-     "Heavy rain flooded 20,000+ tents; 1.4m displaced people live in tents.",
+     "Heavy rain flooded 20,000+ tents; 1.4m displaced live in tents.",
      "REUTERS", "REPORTED"),
     ("tanker", "MIDDLE EAST · ENERGY",
      "Tanker struck leaving Hormuz",
-     "Struck by an unknown projectile; crew safe. Iran threatens Gulf oil sites.",
+     "Struck by a projectile; crew safe. Iran threatens Gulf oil sites.",
      "UKMTO", "REPORTED"),
     ("india-parliament", "SOUTH ASIA · PARLIAMENT",
      "India votes a bigger parliament: 850 seats",
-     "Bill passed 363 votes: seats rise 790 to 850, a third reserved for women.",
+     "Seats rise 790 to 850; a third reserved for women. Passed 363 votes.",
      "NDTV · JAGRAN", "OFFICIAL"),
+    ("eu-budget", "EUROPE · BUDGET",
+     "EU leaders clash over €2tn budget",
+     "Brussels talks on the 2028–34 budget and Ukraine aid.",
+     "AFP", "REPORTED"),
     ("space-shield", "EUROPE · SPACE DEFENCE",
      "Germany plans €6.7bn space shield",
-     "€6.7bn plan for military space defences goes to parliament within weeks.",
+     "Military space-defence plan goes to parliament within weeks.",
      "REUTERS", "REPORTED"),
+    ("nato-missiles", "EUROPE · NATO",
+     "Warsaw presses NATO on missiles",
+     "Poland wants missiles downed over Ukraine; Germany reluctant.",
+     "THE SILK PARADOX", "REPORTED"),
     ("california-storm", "AMERICAS · WEATHER",
      "Record storm floods California",
-     "10.11in of rain in a day at Thousand Oaks; 100+ rescued, two dead.",
+     "10.11in of rain in a day; 100+ rescued, two dead.",
      "NATL WEATHER SERVICE", "OFFICIAL"),
+    ("ai-cards", "TECHNOLOGY · CRIME",
+     "AI agents stole 737,793 cards",
+     "AI agents breached three payment processors; 400,250 cards live.",
+     "SOCRADAR · THE REGISTER", "CLAIM"),
     ("chess", "SPORT · CHESS",
      "Sindarov holds Gukesh, leads 4.5–2.5",
-     "Game 7 drawn in 48 moves; Gukesh pressed with Black, Sindarov held his lead.",
+     "Game 7 drawn in 48 moves; Sindarov held his lead over Gukesh.",
      "ANI · FIDE", "OFFICIAL"),
 ]
 
-STATS = [
-    ("24", "KILLED ACROSS UKRAINE"),
-    ("20,000+", "GAZA TENTS FLOODED"),
-    ("$95.50", "BRENT CRUDE, PER BARREL"),
-    ("737,793", "CARDS STOLEN BY AI AGENTS"),
-    ("€6.7bn", "GERMAN SPACE-DEFENCE PLAN"),
-    ("91%", "ODDS OF A FED RISE, 9 DEC"),
-]
-
-# (headline, source) — numbered 9..30 on the page
+# (headline, source) — numbered 13..30 on the page
 ALSO = [
-    ("Kim Jong Un heads home from China", "Reuters"),
-    ("EU leaders clash over €2tn budget", "AFP"),
-    ("Warsaw presses NATO on missiles", "The Silk Paradox"),
     ("Justices doubt AR-15 bans", "AP · Bloomberg Law"),
     ("Epstein estate's $35m deal OK'd", "Reuters"),
-    ("AI agents stole 737,793 cards", "SOCRadar · The Register"),
     ("Britain sanctions satellite firms", "Le Monde"),
     ("Israel completes Yellow Line", "IDF"),
     ("Six settler outposts demolished", "Reuters"),
@@ -212,39 +214,38 @@ def draw_card(page, idx, card, x, y, w, h):
     page.rect(x, y, w, h, CARD_BG)
     page.d.rectangle([X(x), X(y), X(x + w), X(y + h)], outline=NAVY, width=X(1.1))
 
-    art_w, art_h = 240, 160
-    ax, ay = x + 5, y + (h - art_h) / 2
-    paste_picture(page, slug, ax, ay, art_w, art_h)
+    art_w, art_h = 228, 152
+    ax = x + (w - art_w) / 2
+    paste_picture(page, slug, ax, y + 1, art_w, art_h)
 
     # red number badge over the picture's top-left corner
-    cx, cy, r = ax + 15, ay + 15, 12.5
+    cx, cy, r = ax + 14, y + 15, 11.5
     page.d.ellipse([X(cx - r), X(cy - r), X(cx + r), X(cy + r)], fill=RED)
     num = str(idx)
-    nf = F["sans_b"](13.5)
-    page.text(cx - page.twidth(num, nf) / 2, cy - 9.5, num, nf, (255, 255, 255))
+    nf = F["sans_b"](12.5)
+    page.text(cx - page.twidth(num, nf) / 2, cy - 8.5, num, nf, (255, 255, 255))
 
-    tx = ax + art_w + 12
-    tw = x + w - 9 - tx
-    ty = y + 9
-    page.tracked(tx, ty, tag, F["sans_b"](10.5), RED, tracking=0.9)
-    ty += 16
-    hf = F["sans_b"](19.5)
+    tx, tw = x + 8, w - 16
+    ty = y + art_h + 5
+    page.tracked(tx, ty, tag, F["sans_b"](9.5), RED, tracking=0.8)
+    ty += 13
+    hf = F["sans_b"](17)
     for ln in page.wrap(headline, hf, tw):
         page.text(tx, ty, ln, hf, INK)
-        ty += 23
-    ty += 3
-    sf = F["sans"](12.5)
+        ty += 19
+    ty += 1
+    sf = F["sans"](11.5)
     for ln in page.wrap(summary, sf, tw):
         page.text(tx, ty, ln, sf, BODY)
-        ty += 15.5
+        ty += 13.5
 
-    # bottom row of the text zone: source left, status chip right
-    by = y + h - 17
-    page.text(tx, by, source, F["sans_b"](10), GREY)
-    cf = F["sans_b"](9)
-    cw = page.twidth(chip, cf) + 10
-    page.rect(x + w - 9 - cw, by - 3, cw, 15.5, CHIP_COLORS[chip])
-    page.text(x + w - 9 - cw + 5, by - 1, chip, cf, (255, 255, 255))
+    # bottom row: source left, status chip right
+    by = y + h - 15.5
+    page.text(tx, by, source, F["sans_b"](9), GREY)
+    cf = F["sans_b"](8.5)
+    cw = page.twidth(chip, cf) + 9
+    page.rect(x + w - 8 - cw, by - 2.5, cw, 14.5, CHIP_COLORS[chip])
+    page.text(x + w - 8 - cw + 4.5, by - 0.5, chip, cf, (255, 255, 255))
 
 
 def render_page():
@@ -265,43 +266,36 @@ def render_page():
     CW = PAGE - 2 * M
 
     # ---- masthead: navy band -------------------------------------------
-    page.rect(0, 0, PAGE, 92, NAVY)
-    page.rect(0, 92, PAGE, 3, OCHRE)
-    page.tracked(M + 2, 13, PAPER_NAME, F["sans_b"](13.5), OCHRE, tracking=3.2)
-    page.text(M, 32, DAY_LINE, F["serif_b"](41), CREAM_TX)
-    page.tracked(0, 34, MASTHEAD_R1, F["sans_b"](11.5), CREAM_TX,
+    page.rect(0, 0, PAGE, 80, NAVY)
+    page.rect(0, 80, PAGE, 3, OCHRE)
+    page.tracked(M + 2, 10, PAPER_NAME, F["sans_b"](12.5), OCHRE, tracking=3.2)
+    page.text(M, 26, DAY_LINE, F["serif_b"](36), CREAM_TX)
+    page.tracked(0, 28, MASTHEAD_R1, F["sans_b"](11), CREAM_TX,
                  tracking=1.6, right_at=PAGE - M)
-    page.tracked(0, 53, MASTHEAD_R2, F["sans_b"](11.5), OCHRE,
+    page.tracked(0, 46, MASTHEAD_R2, F["sans_b"](11), OCHRE,
                  tracking=1.6, right_at=PAGE - M)
 
-    # ---- card grid: 4 rows of 2 horizontal cards -------------------------
-    y = 103
-    gap = 10
-    w = (CW - gap) / 2
-    rh = 168
+    # ---- card grid: 3 rows of 4 vertical cards ----------------------------
+    y = 90
+    gap = 9
+    w = (CW - 3 * gap) / 4
+    rh = 258
     idx = 0
-    for r in range(4):
-        for c in range(2):
+    for r in range(3):
+        for c in range(4):
             draw_card(page, idx + 1, CARDS[idx], M + c * (w + gap), y, w, rh)
             idx += 1
-        y += rh + 7
-    grid_bottom = y - 7
-
-    # ---- stat band -------------------------------------------------------
-    sy = grid_bottom + 7
-    page.rect(0, sy, PAGE, 36, NAVY_DARK)
-    colw = CW / len(STATS)
-    for i, (num, lab) in enumerate(STATS):
-        cx = M + colw * i + colw / 2
-        page.text_center(cx, sy + 3, num, F["serif_b"](18), OCHRE)
-        page.text_center(cx, sy + 24.5, lab, F["sans_b"](8), (206, 210, 220))
+        y += rh + 8
+    grid_bottom = y - 8
 
     # ---- also on Thursday -------------------------------------------------
-    ay = sy + 36 + 8
-    page.tracked(M, ay, "ALSO ON THURSDAY 3 DECEMBER", F["sans_b"](13), NAVY,
+    ay = grid_bottom + 9
+    page.tracked(M, ay, "ALSO ON THURSDAY 3 DECEMBER", F["sans_b"](12), NAVY,
                  tracking=1.8)
-    page.line(M, ay + 19, CW, NAVY, 1.4)
-    iy = ay + 26
+    page.tracked(0, ay + 1, ALSO_NOTE, F["sans_b"](9.5), NAVY,
+                 tracking=1.2, right_at=PAGE - M)
+    page.line(M, ay + 16, CW, NAVY, 1.4)
+    iy = ay + 22
     cols, cgap = 4, 14
     colw = (CW - (cols - 1) * cgap) / cols
     per_col = (len(ALSO) + cols - 1) // cols
@@ -309,8 +303,8 @@ def render_page():
     for pos, (head, src) in enumerate(ALSO):
         c, r = divmod(pos, per_col)       # fill down columns
         x = M + c * (colw + cgap)
-        yy = iy + r * 14
-        num = f"{pos + 9}"
+        yy = iy + r * 12.8
+        num = f"{pos + 13}"
         page.text(x, yy, num, nf, RED)
         hx = x + page.twidth(num, nf) + 5
         page.text(hx, yy, head, bf, INK)
@@ -318,14 +312,14 @@ def render_page():
         sx = hx + page.twidth(head, bf)
         if sx + page.twidth(src_txt, sf) <= x + colw:
             page.text(sx, yy + 0.7, src_txt, sf, GREY)
-    also_bottom = iy + per_col * 14
+    also_bottom = iy + per_col * 12.8
 
     # ---- footer ------------------------------------------------------------
     fy = also_bottom + 5
     page.line(M, fy, CW, NAVY, 1.2)
-    page.text_center(PAGE / 2, fy + 6, FOOTER_1, F["sans_b"](9.5), NAVY)
-    page.text_center(PAGE / 2, fy + 19, FOOTER_2, F["sans"](9.5), GREY)
-    page.text_center(PAGE / 2, fy + 32, FOOTER_3, F["serif_i"](10), GREY)
+    page.text_center(PAGE / 2, fy + 5, FOOTER_1, F["sans_b"](9.5), NAVY)
+    page.text_center(PAGE / 2, fy + 17, FOOTER_2, F["sans"](9), GREY)
+    page.text_center(PAGE / 2, fy + 28, FOOTER_3, F["serif_i"](9.5), GREY)
 
     img = page.img.resize((PAGE, PAGE), Image.LANCZOS)
     for q in (88, 82, 76, 70, 64, 58):
