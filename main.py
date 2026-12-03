@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""The World Today — Thursday, 3 December 2026 (HD picture edition).
+"""The World Today — Thursday, 3 December 2026 (dark cinematic edition).
 
 Renders one page that sums up the world's news of Thursday 3 December
-2026: four big pictured stories in a row across the top, eight smaller
-pictured stories beneath them, an "also on Thursday" list and the
-date-check footer. It writes the page to $MAKEFUN_OUTPUT_DIR/entry.png
-(a JPEG under the entry.png name, within the gate's limits of 1 MiB
-and 1024x1024). Every story on the page is listed, with its source, in
+2026 in a dark, cinematic poster style: a full-bleed panorama of the
+Kyiv strikes under the masthead, a red "THE DAY IN BRIEF" band, a film
+strip of four pictured stories, six dark headline tiles, a "more from
+Thursday" line carrying the remaining stories, and the date-check
+footer. It writes the page to $MAKEFUN_OUTPUT_DIR/entry.png (a JPEG
+under the entry.png name, within the gate's limits of 1 MiB and
+1024x1024). Every story on the page is listed, with its source, in
 STORIES.md beside this file.
 
-Pictures are shown whole: each is drawn into a 3:2 frame that matches
-the picture's own proportions, never cropped. Headlines and summaries
-are set bold and large.
+Pictures are shown whole: each is drawn into a frame matching its own
+proportions (the panorama is 21:9, the story pictures 3:2), never
+cropped. Headlines are set extra bold.
 
 The page is drawn with Pillow from fonts bundled in ./fonts and
-pictures bundled in ./assets/hd, at twice size and downscaled, so two
+pictures bundled in ./assets, at twice size and downscaled, so two
 runs write identical bytes. If Pillow is not available in the runner,
 the program copies the bundled entry.png instead — the same page,
 rendered by this same program.
@@ -40,117 +42,61 @@ MAX_BYTES = 1_048_576
 
 PAPER_NAME = "THE WORLD TODAY"
 DAY_LINE = "Thursday 3 December 2026"
-MASTHEAD_R1 = "30 STORIES · 12 IN PICTURES"
-MASTHEAD_R2 = "SEVEN SECTIONS · ONE DAY"
-ALSO_NOTE = "BRENT $95.50 · 91% ODDS OF A FED RISE, 9 DEC"
-TICKER = ("THE DAY IN BRIEF —  KYIV POUNDED  ·  GAZA FLOODS  ·  KIM TERM UPHELD  ·  TANKER STRUCK  ·  CALIFORNIA STORM  ·  DOW UP A 7TH DAY")
+MASTHEAD_R1 = "30 STORIES · 11 IN PICTURES"
+MASTHEAD_R2 = "ALL DATED · ALL SOURCED"
+HERO_BANNER = "24+ KILLED AS RUSSIA POUNDS KYIV'S EMBASSY DISTRICT"
 
-# (slug, tag, headline, summary, source, chip)
-# The four big stories across the top — numbered 1..4 on the page.
-HERO = [
-    ("kyiv-embassy", "EUROPE · WAR",
-     "Russia pounds Kyiv's embassy district",
-     "Missiles hit the historic centre; the German embassy and National "
-     "Opera damaged, at least 24 killed.",
-     "REUTERS · AFP", "CONFIRMED", "24+ KILLED IN THE CAPITAL"),
-    ("gaza-tents", "MIDDLE EAST · HUMANITARIAN",
-     "Rain floods 20,000+ Gaza tents",
-     "Winter storms flooded the tent camps of 1.4m displaced people; "
-     "aid groups warn of disease.",
-     "REUTERS", "REPORTED", "20,000+ TENTS FLOODED"),
-    ("kim-court", "EAST ASIA · JUSTICE",
-     "Court upholds ex-first lady's five-year term",
-     "Appeals court kept her five-year term for luxury gifts; with an "
-     "earlier ruling, nine years in all.",
-     "REUTERS", "OFFICIAL", "FIVE-YEAR TERM UPHELD"),
-    ("tanker", "MIDDLE EAST · ENERGY",
-     "Tanker struck leaving Hormuz",
-     "An explosion holed the tanker off Oman; crew safe. Tehran "
-     "threatens Gulf oil sites.",
-     "UKMTO", "REPORTED", "HORMUZ ON EDGE"),
+# (slug, banner, headline, sub) — the film strip, stories 2..5.
+FILM = [
+    ("gaza-tents", "20,000+ TENTS FLOODED",
+     "GAZA FLOODS TENT CAMPS", "1.4m displaced live in tents"),
+    ("kim-train", "HEADS HOME FROM CHINA",
+     "KIM HEADS HOME FROM CHINA", "First state visit of his rule"),
+    ("tanker", "HORMUZ ON EDGE",
+     "TANKER STRUCK AT HORMUZ", "Crew safe; Iran threatens Gulf oil"),
+    ("california-storm", "10.11IN OF RAIN IN A DAY",
+     "CALIFORNIA STORM FLOODS", "100+ rescued, two dead"),
 ]
 
-# The eight smaller pictured stories beneath — numbered 5..12.
-SMALL = [
-    ("kim-train", "EAST ASIA · DIPLOMACY",
-     "Kim Jong Un heads home after first China state visit",
-     "Tianjin tour ends the first state visit of his 15 years in power.",
-     "REUTERS", "REPORTED", "HEADS HOME FROM CHINA"),
-    ("india-parliament", "SOUTH ASIA · PARLIAMENT",
-     "India votes a bigger parliament: 850 seats",
-     "Seats rise 790 to 850; a third reserved for women. Passed 363 votes.",
-     "NDTV · JAGRAN", "OFFICIAL", "850 SEATS · 363 VOTES FOR"),
-    ("eu-budget", "EUROPE · BUDGET",
-     "EU leaders clash over €2tn budget",
-     "Brussels talks on the 2028–34 budget and Ukraine aid.",
-     "AFP", "REPORTED", "€2TN ON THE TABLE"),
-    ("space-shield", "EUROPE · SPACE DEFENCE",
-     "Germany plans €6.7bn space shield",
-     "Military space-defence plan goes to parliament within weeks.",
-     "REUTERS", "REPORTED", "€6.7BN SPACE PLAN"),
-    ("nato-missiles", "EUROPE · NATO",
-     "Warsaw presses NATO on missiles",
-     "Poland wants missiles downed over Ukraine; Germany reluctant.",
-     "THE SILK PARADOX", "REPORTED", "MISSILES OVER UKRAINE?"),
-    ("california-storm", "AMERICAS · WEATHER",
-     "Record storm floods California",
-     "10.11in of rain in a day; 100+ rescued, two dead.",
-     "NATL WEATHER SERVICE", "OFFICIAL", "10.11IN OF RAIN IN A DAY"),
-    ("ai-cards", "TECHNOLOGY · CRIME",
-     "AI agents stole 737,793 cards",
-     "AI agents breached three payment processors; 400,250 cards live.",
-     "SOCRADAR · THE REGISTER", "CLAIM", "737,793 CARDS STOLEN"),
-    ("chess", "SPORT · CHESS",
-     "Sindarov holds Gukesh, leads 4.5–2.5",
-     "Game 7 drawn in 48 moves; Sindarov held his lead over Gukesh.",
-     "ANI · FIDE", "OFFICIAL", "LEADS 4.5–2.5"),
+# (slug, headline, sub) — the dark tiles, stories 6..11.
+TILES = [
+    ("kim-court", "Court upholds ex-first lady's five-year term",
+     "Nine years in all with an earlier ruling · REUTERS"),
+    ("india-parliament", "India votes a bigger parliament: 850 seats",
+     "A third of seats reserved for women · NDTV · JAGRAN"),
+    ("eu-budget", "EU leaders clash over €2tn budget",
+     "Brussels talks on the 2028–34 budget and Ukraine aid · AFP"),
+    ("space-shield", "Germany plans €6.7bn space shield",
+     "Military space plan goes to parliament · REUTERS"),
+    ("nato-missiles", "Warsaw presses NATO on missiles",
+     "Poland wants missiles downed over Ukraine · REPORTED"),
+    ("ai-cards", "AI agents stole 737,793 cards",
+     "Three payment processors breached · SOCRADAR"),
 ]
 
-# (headline, source) — numbered 13..30 on the page
-ALSO = [
-    ("Justices doubt AR-15 bans", "AP · Bloomberg Law"),
-    ("Epstein estate's $35m deal OK'd", "Reuters"),
-    ("Britain sanctions satellite firms", "Le Monde"),
-    ("Israel completes Yellow Line", "IDF"),
-    ("Six settler outposts demolished", "Reuters"),
-    ("Radar missed drone, six killed", "AP"),
-    ("Brazil's economy shrinks 0.4%", "IBGE"),
-    ("Trump clears Syria military aid", "Reuters"),
-    ("Yen weakens past 160 per dollar", "Reuters"),
-    ("Tata's Rs 11,500cr Air India plan", "Jagran"),
-    ("Dow rises a seventh straight day", "Reuters"),
-    ("Salesforce sinks 11% on outlook", "CNBC"),
-    ("Asian stocks gain a sixth day", "Reuters"),
-    ("Bitcoin slips below $60,000", "Reports"),
-    ("Huang grilled over China chips", "Reuters"),
-    ("Barnes brace sinks Man Utd 2–1", "Reports"),
-    ("India–NZ Test drawn, series shared", "Reports"),
-    ("Nobel committee chair not renewed", "Reuters"),
-]
+# Stories 12..30, carried in the "more from Thursday" paragraph.
+MORE = ("Chess: Sindarov leads Gukesh 4.5–2.5 · US justices doubt AR-15 bans · "
+        "Epstein estate $35m deal OK'd · Britain sanctions satellite firms · "
+        "Israel completes Yellow Line · Six settler outposts demolished · "
+        "Radar missed drone, six killed · Brazil economy shrinks 0.4% · "
+        "Trump clears Syria aid · Yen past 160 per dollar · Tata's Air India "
+        "plan · Dow up a 7th day · Salesforce sinks 11% · Asian stocks up a "
+        "6th day · Bitcoin below $60,000 · Huang grilled on China chips · "
+        "Barnes brace sinks Man Utd · India–NZ Test drawn · Nobel chair not "
+        "renewed")
 
-FOOTER_1 = "DATE CHECK — Every story on this page was first reported on Thursday 3 December 2026."
-FOOTER_2 = ("EARLIER NEWS, NOT SHOWN AS 3 DEC — Buffett died 1 Dec · “Slopaganda” named word "
-            "of the year 30 Nov · Mauritania capsize toll dates to 1 Dec")
-FOOTER_3 = "Pictures are drawn scenes in a photographic style, not news photographs."
+FOOTER = ("DATE CHECK — every story first reported Thu 3 Dec 2026 · "
+          "Pictures are drawn scenes in a photographic style, not news photographs.")
 
 # ---------------------------------------------------------------- palette
 
-CREAM = (243, 237, 220)
-CARD_BG = (253, 251, 245)
-NAVY = (26, 40, 72)
-NAVY_DARK = (18, 29, 54)
-INK = (24, 26, 30)
-BODY = (38, 40, 44)
-GREY = (96, 94, 90)
-RED = (172, 40, 30)
+BG = (14, 15, 18)
+PANEL = (26, 27, 31)
+PANEL_LINE = (62, 64, 70)
+WHITE = (250, 249, 246)
+SUB = (196, 198, 204)
+RED = (196, 30, 24)
 OCHRE = (219, 168, 74)
-CREAM_TX = (246, 241, 228)
-CHIP_COLORS = {
-    "CONFIRMED": (38, 110, 62),
-    "OFFICIAL": (26, 40, 72),
-    "REPORTED": (166, 116, 28),
-    "CLAIM": (150, 44, 34),
-}
 
 
 def X(v):
@@ -162,33 +108,26 @@ def X(v):
 
 class Page:
     def __init__(self, Image, ImageDraw, fonts):
-        self.img = Image.new("RGB", (X(PAGE), X(PAGE)), CREAM)
+        self.img = Image.new("RGB", (X(PAGE), X(PAGE)), BG)
         self.d = ImageDraw.Draw(self.img, "RGBA")
         self.f = fonts
 
     def rect(self, x, y, w, h, fill):
         self.d.rectangle([X(x), X(y), X(x + w), X(y + h)], fill=fill)
 
-    def line(self, x, y, w, color=INK, weight=1.0):
-        self.d.line([X(x), X(y), X(x + w), X(y)], fill=color, width=max(1, X(weight)))
-
-    def text(self, x, y, s, font, fill=INK):
+    def text(self, x, y, s, font, fill=WHITE):
         self.d.text((X(x), X(y)), s, font=font, fill=fill)
 
-    def text_center(self, cx, y, s, font, fill=INK):
+    def text_center(self, cx, y, s, font, fill=WHITE):
         w = self.d.textlength(s, font=font) / SS
         self.text(cx - w / 2, y, s, font, fill)
 
     def twidth(self, s, font):
         return self.d.textlength(s, font=font) / SS
 
-    def tracked(self, x, y, s, font, fill=INK, tracking=2.0, center_at=None,
-                right_at=None):
-        """Draw letter-spaced text; returns its logical width."""
+    def tracked(self, x, y, s, font, fill=WHITE, tracking=2.0, right_at=None):
         widths = [self.d.textlength(ch, font=font) / SS for ch in s]
         total = sum(widths) + tracking * max(0, len(s) - 1)
-        if center_at is not None:
-            x = center_at - total / 2
         if right_at is not None:
             x = right_at - total
         pen = x
@@ -211,64 +150,20 @@ class Page:
         return lines
 
 
-def paste_picture(page, slug, x, y, w, h):
-    """Draw the story's picture whole into a 3:2 frame (no cropping)."""
+def paste_picture(page, path, x, y, w, h):
+    """Draw a picture whole into a frame of its own proportions."""
     from PIL import Image
-    im = Image.open(HERE / "assets" / "hd" / f"{slug}.jpg").convert("RGB")
+    im = Image.open(path).convert("RGB")
     im = im.resize((X(w), X(h)), Image.LANCZOS)
     page.img.paste(im, (X(x), X(y)))
 
 
-def draw_card(page, idx, card, x, y, w, h, big):
-    slug, tag, headline, summary, source, chip, banner = card
-    F = page.f
-    page.rect(x, y, w, h, CARD_BG)
-    page.d.rectangle([X(x), X(y), X(x + w), X(y + h)], outline=NAVY, width=X(1.1))
-
-    art_w, art_h = 228, 152
-    ax = x + (w - art_w) / 2
-    paste_picture(page, slug, ax, y + 1, art_w, art_h)
-
-    # red stat banner across the picture's bottom edge
-    bh = 16 if big else 13.5
-    page.rect(ax, y + art_h - bh, art_w, bh, RED)
-    bf = F["sans_b"](10.5 if big else 9)
-    page.text(ax + (art_w - page.twidth(banner, bf)) / 2, y + art_h - bh + (2.5 if big else 2),
-              banner, bf, (255, 255, 255))
-
-    # red number badge over the picture's top-left corner
-    cx, cy, r = ax + 14, y + 15, 11.5
+def badge(page, cx, cy, num):
+    r = 11.5
     page.d.ellipse([X(cx - r), X(cy - r), X(cx + r), X(cy + r)], fill=RED)
-    num = str(idx)
-    nf = F["sans_b"](12.5)
-    page.text(cx - page.twidth(num, nf) / 2, cy - 8.5, num, nf, (255, 255, 255))
-
-    tx, tw = x + 8, w - 16
-    ty = y + art_h + 5
-    page.tracked(tx, ty, tag, F["sans_b"](9.5), RED, tracking=0.8)
-    if big:
-        ty += 14
-        hf, hstep = F["sans_b"](19), 21.5
-        sf, sstep = F["sans"](12.5), 14.5
-    else:
-        ty += 12
-        hf, hstep = F["sans_b"](15), 16
-        sf, sstep = F["sans"](11), 12.5
-    for ln in page.wrap(headline, hf, tw):
-        page.text(tx, ty, ln, hf, INK)
-        ty += hstep
-    ty += 1
-    for ln in page.wrap(summary, sf, tw):
-        page.text(tx, ty, ln, sf, BODY)
-        ty += sstep
-
-    # bottom row: source left, status chip right
-    by = y + h - 15.5
-    page.text(tx, by, source, F["sans_b"](9), GREY)
-    cf = F["sans_b"](8.5)
-    cw = page.twidth(chip, cf) + 9
-    page.rect(x + w - 8 - cw, by - 2.5, cw, 14.5, CHIP_COLORS[chip])
-    page.text(x + w - 8 - cw + 4.5, by - 0.5, chip, cf, (255, 255, 255))
+    nf = page.f["sans_b"](12.5)
+    s = str(num)
+    page.text(cx - page.twidth(s, nf) / 2, cy - 8.5, s, nf, (255, 255, 255))
 
 
 def render_page():
@@ -276,7 +171,6 @@ def render_page():
 
     F = {}
     for name, fname in [
-        ("serif", "LiberationSerif-Regular.ttf"),
         ("serif_b", "LiberationSerif-Bold.ttf"),
         ("serif_i", "LiberationSerif-Italic.ttf"),
         ("sans", "LiberationSans-Regular.ttf"),
@@ -288,69 +182,86 @@ def render_page():
     M = 24
     CW = PAGE - 2 * M
 
-    # ---- masthead: navy band -------------------------------------------
-    page.rect(0, 0, PAGE, 76, NAVY)
-    page.rect(0, 76, PAGE, 3, OCHRE)
-    page.tracked(M + 2, 9, PAPER_NAME, F["sans_b"](12.5), OCHRE, tracking=3.2)
-    page.text(M, 24, DAY_LINE, F["serif_b"](36), CREAM_TX)
-    page.tracked(0, 26, MASTHEAD_R1, F["sans_b"](11), CREAM_TX,
+    # ---- hero panorama, full bleed ---------------------------------------
+    hero_h = 439
+    paste_picture(page, HERE / "assets" / "hero-kyiv.jpg", 0, 0, PAGE, hero_h)
+    page.rect(0, 0, PAGE, 122, (0, 0, 0, 110))          # legibility shade
+    page.tracked(M + 2, 16, PAPER_NAME, F["sans_b"](34), WHITE, tracking=2.6)
+    page.text(M, 62, DAY_LINE, F["serif_b"](29), WHITE)
+    page.tracked(0, 24, MASTHEAD_R1, F["sans_b"](11), WHITE,
                  tracking=1.6, right_at=PAGE - M)
-    page.tracked(0, 44, MASTHEAD_R2, F["sans_b"](11), OCHRE,
+    page.tracked(0, 43, MASTHEAD_R2, F["sans_b"](11), OCHRE,
                  tracking=1.6, right_at=PAGE - M)
+    badge(page, M + 12, hero_h - 62, 1)
+    page.rect(0, hero_h - 36, PAGE, 36, RED)
+    page.text_center(PAGE / 2, hero_h - 27, HERO_BANNER, F["sans_b"](16.5),
+                     (255, 255, 255))
 
-    # ---- top row: the four big stories ------------------------------------
-    gap = 9
-    w = (CW - 3 * gap) / 4
-    page.rect(0, 79, PAGE, 19, NAVY_DARK)
-    page.text_center(PAGE / 2, 83.5, TICKER, F["sans_b"](10), OCHRE)
+    # ---- the day in brief band ---------------------------------------------
+    band_y = hero_h
+    page.rect(0, band_y, PAGE, 46, RED)
+    page.text_center(PAGE / 2, band_y + 8, "THE DAY IN BRIEF",
+                     F["sans_b"](25), (255, 255, 255))
 
-    y = 106
-    hero_h = 282
-    for c in range(4):
-        draw_card(page, c + 1, HERO[c], M + c * (w + gap), y, w, hero_h, big=True)
-    y += hero_h + 8
+    # ---- film strip: four pictured stories ----------------------------------
+    fy = band_y + 56
+    gap = 10
+    fw = (CW - 3 * gap) / 4
+    fh = 157
+    page.rect(M - 5, fy - 6, CW + 10, fh + 12, (30, 30, 34))
+    for i in range(52):                                  # sprocket holes
+        sx = M + 2 + i * 18.6
+        page.rect(sx, fy - 4.5, 8, 3.4, (150, 150, 155))
+        page.rect(sx, fy + fh + 1.5, 8, 3.4, (150, 150, 155))
+    for i, (slug, banner, head, sub) in enumerate(FILM):
+        x = M + i * (fw + gap)
+        paste_picture(page, HERE / "assets" / "hd" / f"{slug}.jpg", x, fy, fw, fh)
+        page.rect(x, fy + fh - 15, fw, 15, RED)
+        bf = F["sans_b"](9)
+        page.text(x + (fw - page.twidth(banner, bf)) / 2, fy + fh - 12.5,
+                  banner, bf, (255, 255, 255))
+        badge(page, x + 13, fy + 13, i + 2)
+        page.text(x, fy + fh + 12, head, F["sans_b"](15), WHITE)
+        page.text(x, fy + fh + 32, sub, F["sans"](10.5), SUB)
+    film_bottom = fy + fh + 48
 
-    # ---- beneath: two rows of four smaller pictured stories ---------------
-    small_h = 240
-    for r in range(2):
-        for c in range(4):
-            draw_card(page, 5 + r * 4 + c, SMALL[r * 4 + c],
-                      M + c * (w + gap), y, w, small_h, big=False)
-        y += small_h + 8
-    grid_bottom = y - 8
+    # ---- dark tiles: six more pictured stories -------------------------------
+    ty = film_bottom + 8
+    tgap = 10
+    tw = (CW - tgap) / 2
+    th = 68
+    for i, (slug, head, sub) in enumerate(TILES):
+        c, r = i % 2, i // 2
+        x, y = M + c * (tw + tgap), ty + r * (th + 6)
+        page.rect(x, y, tw, th, PANEL)
+        page.d.rectangle([X(x), X(y), X(x + tw), X(y + th)],
+                         outline=PANEL_LINE, width=X(1))
+        paste_picture(page, HERE / "assets" / "hd" / f"{slug}.jpg",
+                      x + 1, y + 1, 99, 66)
+        badge(page, x + 13, y + 13, i + 6)
+        tx = x + 112
+        hf = F["sans_b"](16)
+        lines = page.wrap(head, hf, tw - 124)
+        ly = y + 8 if len(lines) > 1 else y + 14
+        for ln in lines:
+            page.text(tx, ly, ln, hf, WHITE)
+            ly += 19
+        page.text(tx, y + th - 17, sub, F["sans"](10), SUB)
+    tiles_bottom = ty + 3 * th + 2 * 6
 
-    # ---- also on Thursday -------------------------------------------------
-    ay = grid_bottom + 9
-    page.tracked(M, ay, "ALSO ON THURSDAY 3 DECEMBER", F["sans_b"](12), NAVY,
+    # ---- more from Thursday ---------------------------------------------------
+    my = tiles_bottom + 10
+    page.tracked(M, my, "MORE FROM THURSDAY", F["sans_b"](11.5), OCHRE,
                  tracking=1.8)
-    page.tracked(0, ay + 1, ALSO_NOTE, F["sans_b"](9.5), NAVY,
-                 tracking=1.2, right_at=PAGE - M)
-    page.line(M, ay + 16, CW, NAVY, 1.4)
-    iy = ay + 22
-    cols, cgap = 4, 14
-    colw = (CW - (cols - 1) * cgap) / cols
-    per_col = (len(ALSO) + cols - 1) // cols
-    nf, bf, sf = F["sans_b"](10.5), F["sans"](10.5), F["sans"](9.5)
-    for pos, (head, src) in enumerate(ALSO):
-        c, r = divmod(pos, per_col)       # fill down columns
-        x = M + c * (colw + cgap)
-        yy = iy + r * 12.8
-        num = f"{pos + 13}"
-        page.text(x, yy, num, nf, RED)
-        hx = x + page.twidth(num, nf) + 5
-        page.text(hx, yy, head, bf, INK)
-        src_txt = " — " + src
-        sx = hx + page.twidth(head, bf)
-        if sx + page.twidth(src_txt, sf) <= x + colw:
-            page.text(sx, yy + 0.7, src_txt, sf, GREY)
-    also_bottom = iy + per_col * 12.8
+    mf = F["sans"](9.5)
+    lines = page.wrap(MORE, mf, CW)
+    ly = my + 16
+    for ln in lines:
+        page.text(M, ly, ln, mf, SUB)
+        ly += 12
 
-    # ---- footer ------------------------------------------------------------
-    fy = also_bottom + 5
-    page.line(M, fy, CW, NAVY, 1.2)
-    page.text_center(PAGE / 2, fy + 5, FOOTER_1, F["sans_b"](9.5), NAVY)
-    page.text_center(PAGE / 2, fy + 17, FOOTER_2, F["sans"](9), GREY)
-    page.text_center(PAGE / 2, fy + 28, FOOTER_3, F["serif_i"](9.5), GREY)
+    # ---- footer ------------------------------------------------------------------
+    page.text_center(PAGE / 2, ly + 4, FOOTER, F["sans_b"](8.5), SUB)
 
     img = page.img.resize((PAGE, PAGE), Image.LANCZOS)
     for q in (88, 82, 76, 70, 64, 58):

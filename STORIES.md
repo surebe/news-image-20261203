@@ -201,3 +201,14 @@ devices in our own words: a red stat banner across the bottom of
 every pictured story (24+ KILLED IN THE CAPITAL, 20,000+ TENTS
 FLOODED, 737,793 CARDS STOLEN, ...) and a navy "THE DAY IN BRIEF"
 ticker strip under the masthead. No story, fact or source changed.
+
+## v7 layout (dark cinematic edition — new model)
+
+A new model approved by the owner from a concept image: full-bleed
+21:9 Kyiv panorama (assets/hero-kyiv.jpg, generated for this page)
+under the masthead, red hero banner, a red THE DAY IN BRIEF band, a
+film strip of four pictured stories (Gaza, Kim train, tanker,
+California), six dark tiles (Kim court, India, EU budget, space
+shield, NATO, AI cards), and a MORE FROM THURSDAY paragraph carrying
+the other 19 stories — 30 stories in all, 11 in pictures. No story,
+fact or source changed.
