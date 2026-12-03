@@ -6,6 +6,24 @@ Excluded after checking: Warren Buffett's death (1 Dec), Oxford's word of the
 year "slopaganda" (announced 30 Nov), the Mauritania capsize toll (1 Dec) and
 an unverified report of Michael Caine's death (single aggregator, no wire).
 
+## Page layout (v2, card-grid edition)
+
+All 30 stories above appear on the page. Fourteen are pictured as numbered
+cards, each with its own drawn illustration (in `assets/cards/`), headline,
+summary, source and a status chip that follows the sourcing above
+(CONFIRMED = several wires; OFFICIAL = a court, parliament, agency or
+federation act; REPORTED = a single wire or outlet; CLAIM = a research
+finding): 1 Kyiv embassy district, 2 Kim Keon Hee verdict, 3 Kim Jong Un's
+train home, 4 Gaza tents, 5 Hormuz tanker, 6 Lok Sabha vote, 7 EU budget,
+8 German space package, 9 NATO missiles, 10 California storm, 11 AR-15
+bans, 12 Epstein settlement, 13 AI-stolen cards, 14 Geneva chess. The
+remaining sixteen run as the numbered "Also on Thursday 3 December" list
+(15–30): Britain's Rassvet sanctions, the Yellow Line barrier, the settler
+outposts, the Kuwait radar review, Brazil's contraction, Syria military
+aid, the yen, Tata–Air India, the Dow, Salesforce, Asian stocks, Bitcoin,
+the Huang hearing, the Barnes brace, the drawn India–New Zealand Test and
+the Nobel committee chair. The stat band is unchanged from the list above.
+
 ## Lead
 
 - **Russia pounds Kyiv's embassy district** — Reuters / AFP / Le Monde, 3 Dec.
