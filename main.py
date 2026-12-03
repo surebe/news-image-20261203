@@ -323,6 +323,23 @@ def draw_scene(page, x, y, w, h):
 
 # ---------------------------------------------------------------- page assembly
 
+def paste_scene(page, x, y, w, h):
+    """Place the painted Kyiv scene asset; fall back to the drawn scene."""
+    try:
+        from PIL import Image
+        im = Image.open(HERE / "assets" / "scene.jpg").convert("RGB")
+        tw, th = X(w), X(h)
+        scale = max(tw / im.width, th / im.height)
+        im = im.resize((round(im.width * scale), round(im.height * scale)),
+                       Image.LANCZOS)
+        ox = (im.width - tw) // 2
+        oy = int((im.height - th) * 0.38)
+        im = im.crop((ox, oy, ox + tw, oy + th))
+        page.img.paste(im, (X(x), X(y)))
+    except Exception:
+        draw_scene(page, x, y, w, h)
+
+
 def render_page():
     from PIL import Image, ImageDraw, ImageFont
 
@@ -366,24 +383,24 @@ def render_page():
     page.text(M, y + 2, LEAD_SUB, F["serif_i"](16.5), (58, 54, 48))
     y += 28
 
-    draw_scene(page, M, y, CW, 158)
-    y += 166
+    paste_scene(page, M, y, CW, 224)
+    y += 232
     page.text(M, y, LEAD_CAPTION, F["sans"](10.5), GREY)
     y += 16
-    for ln in page.wrap(LEAD_STANDFIRST, F["serif"](14.5), CW):
-        page.text(M, y, ln, F["serif"](14.5))
-        y += 18.5
+    for ln in page.wrap(LEAD_STANDFIRST, F["serif"](14), CW):
+        page.text(M, y, ln, F["serif"](14))
+        y += 17.5
     y += 7
 
     # stat band
-    band_h = 54
+    band_h = 50
     page.rect(M, y, CW, band_h, BAND_BG)
     cell = CW / len(STATS)
     for i, (num, lab) in enumerate(STATS):
         cx = M + cell * i + cell / 2
         page.text_center(cx, y + 5, num, F["serif_b"](24), BAND_NUM)
         for j, ln in enumerate(page.wrap(lab, F["sans_b"](8.5), cell - 12)):
-            page.text_center(cx, y + 33 + j * 10.5, ln, F["sans_b"](8.5), BAND_LAB)
+            page.text_center(cx, y + 30 + j * 10, ln, F["sans_b"](8.5), BAND_LAB)
         if i:
             page.d.line([X(M + cell * i), X(y + 8), X(M + cell * i), X(y + band_h - 8)],
                         fill=(70, 78, 94), width=X(0.8))
@@ -392,9 +409,9 @@ def render_page():
     # ticker
     page.line(M, y, CW, FAINT, 0.9)
     page.text_center(PAGE / 2, y + 4, TICKER, F["sans_b"](11), (70, 66, 60))
-    y += 19
+    y += 17
     page.line(M, y, CW, FAINT, 0.9)
-    y += 9
+    y += 7
 
     # story columns
     gutter = 22
@@ -411,11 +428,11 @@ def render_page():
                 cy += 5
             page.tracked(cx, cy, desk, F["sans_b"](12), ACCENT, tracking=1.8)
             page.line(cx, cy + 16.5, col_w, INK, 1.1)
-            cy += 22
+            cy += 20
             for head, body in items:
                 page.text(cx, cy, head, F["serif_b"](13))
-                page.text(cx, cy + 15, body, F["serif"](11), (52, 52, 56))
-                cy += 34
+                page.text(cx, cy + 13.5, body, F["serif"](11), (52, 52, 56))
+                cy += 28
 
     # footer
     page.line(M, 962, CW, INK, 1.6)
