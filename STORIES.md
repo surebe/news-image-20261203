@@ -166,3 +166,14 @@ the Nobel committee chair. The stat band is unchanged from the list above.
 - **India–New Zealand Test drawn, series shared** — reports, 3 Dec. Rain
   ruined the second Test; the two-match series ended 0–0 with KL Rahul
   named player of the series.
+
+## v3 layout (HD picture edition)
+
+The page was rebuilt a second time on the owner's direction: eight
+pictured stories (1–8) now carry full, uncropped HD scenes in a
+photographic style (assets/hd/, drawn scenes — not news photographs,
+as the page footer states), set in 3:2 frames matching the pictures'
+own proportions, with larger, bolder type. The remaining pictured
+stories from v2 (Kim's train, EU budget, NATO missiles, AR-15,
+Epstein, AI cards) moved into the ALSO list, renumbered 9–30 with the
+other verified stories; no story, fact or source changed.
