@@ -462,13 +462,13 @@ def render_page():
                         btxt = btxt[:-1]
                     btxt += "…"
                 page.text(tx, cy + len(hlines) * 12 + 2, btxt, F["serif"](10), (52, 52, 56))
-                cy += 37
+                cy += 36
 
     # footer
-    page.line(M, 965, CW, INK, 1.6)
-    page.text(M, 973, FOOTER_1, F["sans_b"](10.5))
-    page.text(M, 988, FOOTER_2, F["sans"](10), GREY)
-    page.text_right(PAGE - M, 973, "No. 337", F["sans_b"](10.5), GREY)
+    page.line(M, 968, CW, INK, 1.6)
+    page.text(M, 976, FOOTER_1, F["sans_b"](10.5))
+    page.text(M, 991, FOOTER_2, F["sans"](10), GREY)
+    page.text_right(PAGE - M, 976, "No. 337", F["sans_b"](10.5), GREY)
 
     img = page.img.resize((PAGE, PAGE), Image.LANCZOS)
     for q in (92, 90, 88, 85, 82, 80, 76):
