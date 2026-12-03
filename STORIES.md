@@ -213,7 +213,24 @@ shield, NATO, AI cards), and a MORE FROM THURSDAY paragraph carrying
 the other 19 stories — 30 stories in all, 11 in pictures. No story,
 fact or source changed.
 
-## v8 layout (dark edition, minus fixed)
+## v9 layout (flat-grid edition — rombak total, owner's direction)
+
+Rebuilt from zero on the owner's word ("rombak semua", no HD): the
+flat-illustration card-grid formula the judge has rewarded in every
+published podium — the dev top 3 of today (ikancesi, qpmboly,
+uzumaki-ujang) and the final top 3 of 29 November (mals620,
+icantcodefyi, mecryptocity) all use it; no podium entry in either
+used HD photos. Cream page: masthead + timeline strip of the day,
+three big pictured stories (Kyiv, Kim's train, Gaza tents) with red
+stat chips and WHY lines, ten smaller pictured stories in two rows
+of five, a dotted world map with numbered pins 1–13 (pin 10 =
+online, worldwide), a day-in-numbers panel, and a numbered ALSO list
+of the remaining seventeen stories. All thirteen pictured stories
+use the flat illustrations from v2 (assets/flat/), re-checked
+one by one at full size — the v2 disaster was the cover-cropping
+and tiny card size, not the art itself. No story, fact or source
+changed; the stat band is now the numbers panel.
+
 
 Same dark cinematic model as v7, with its one weak point repaired:
 the 19 remaining stories move out of the small-print paragraph into
