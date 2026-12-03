@@ -238,3 +238,13 @@ a structured ALSO ON THURSDAY list (numbered 12–30, bold headlines,
 sources, three columns) like the dev leader's — the tiles slimmed
 slightly to pay for the room. All 30 stories are now presented
 readably: 11 in pictures, 19 in the list.
+
+## v9 layout (flat-grid edition — the winners' formula)
+
+Rebuilt on the owner's order ("overhaul everything, no HD") after two
+photo editions scored in the thousands while every podium page used the
+same formula: flat illustration + number diagrams + a dotted world map
+with numbered pins. Three big cards (Kyiv, Kim's train, Gaza) with red
+stat banners and WHY lines, ten smaller pictured cards with chips, a
+timeline strip, a pins 1–13 map (pin 10 is online, worldwide), a
+day-in-numbers panel and ALSO 14–30. All 30 stories, unchanged facts.

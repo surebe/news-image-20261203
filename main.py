@@ -74,8 +74,7 @@ BIG = [
 # (slug, headline, summary, chip, source) — the ten smaller cards.
 SMALL = [
     ("kim-court", "Court upholds ex-first lady's five-year term",
-     "The Supreme Court ends the appeal over luxury gifts for favours; "
-     "with an earlier term, nine years in all.",
+     "The Supreme Court ends the appeal over luxury gifts for favours.",
      "5-YEAR TERM FINAL", "Reuters"),
     ("india-parliament", "India votes a bigger parliament: 850 seats",
      "The delimitation bill raises seats from 790 to 850; a third reserved "
@@ -86,24 +85,21 @@ SMALL = [
      "fire is out.",
      "15+ SHIPS HIT SINCE NOV", "UKMTO"),
     ("eu-budget", "EU leaders clash over €2tn budget",
-     "Macron threatens to walk away if there is no deal before 2027; Merz "
-     "ties aid to Ukraine.",
+     "Macron threatens to walk away without a deal before 2027.",
      "€2TN ON THE TABLE", "AFP"),
     ("space-shield", "Germany plans €6.7bn space shield",
      "Berlin's package funds satellites and ground stations; it goes to "
      "parliament soon.",
      "€6.7BN PACKAGE", "Reuters"),
     ("nato-missiles", "Warsaw presses NATO on missiles",
-     "Poland asks allies to intercept Russian missiles over Ukraine; "
-     "Germany is reluctant.",
+     "Poland asks allies to intercept Russian missiles over Ukraine.",
      "MISSILE TALKS", "The Silk Paradox"),
     ("ai-cards", "AI agents stole 737,793 cards",
      "Bots breached three payment processors; 400,250 cards were "
      "unexpired, 184,965 with CVVs.",
      "737,793 CARDS", "SOCRadar"),
     ("california-storm", "California storm floods highways",
-     "Thousand Oaks saw 10.11 inches of rain in a day; crews rescued 100+ "
-     "people, two died.",
+     "10.11 inches of rain in a day; crews rescued 100+ people, two died.",
      "10.11 IN OF RAIN", "NWS"),
     ("kuwait-radar", "Radar missed drone; six killed",
      "A review found radar missed the drone that killed six US soldiers "
@@ -144,7 +140,7 @@ ALSO = [
     ("Trump clears Syria military aid", "Reuters"),
     ("Brazil's economy shrinks 0.4%", "IBGE"),
     ("Yen weakens past 160 per dollar", "Reuters"),
-    ("Tata's ₹11,500cr Air India plan", "Jagran"),
+    ("Tata puts Rs 11,500 crore into Air India", "Jagran"),
     ("Salesforce sinks 11% on outlook", "CNBC"),
     ("Asian stocks gain a sixth day", "Reuters"),
     ("Bitcoin slips below $60,000", "Reports"),
