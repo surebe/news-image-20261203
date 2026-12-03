@@ -2,13 +2,16 @@
 """The World Today — Thursday, 3 December 2026 (HD picture edition).
 
 Renders one page that sums up the world's news of Thursday 3 December
-2026 as twelve numbered story cards — each with a full, uncropped HD
-picture in a photographic style, a bold headline, a summary, a source
-and a status chip — over an "also on Thursday" list and the date-check
-footer, and writes it to $MAKEFUN_OUTPUT_DIR/entry.png (a JPEG under
-the entry.png name, within the gate's limits of 1 MiB and 1024x1024).
-Every story on the page is listed, with its source, in STORIES.md
-beside this file.
+2026: four big pictured stories in a row across the top, eight smaller
+pictured stories beneath them, an "also on Thursday" list and the
+date-check footer. It writes the page to $MAKEFUN_OUTPUT_DIR/entry.png
+(a JPEG under the entry.png name, within the gate's limits of 1 MiB
+and 1024x1024). Every story on the page is listed, with its source, in
+STORIES.md beside this file.
+
+Pictures are shown whole: each is drawn into a 3:2 frame that matches
+the picture's own proportions, never cropped. Headlines and summaries
+are set bold and large.
 
 The page is drawn with Pillow from fonts bundled in ./fonts and
 pictures bundled in ./assets/hd, at twice size and downscaled, so two
@@ -41,30 +44,37 @@ MASTHEAD_R1 = "30 STORIES · 12 IN PICTURES"
 MASTHEAD_R2 = "SEVEN SECTIONS · ONE DAY"
 ALSO_NOTE = "BRENT $95.50 · 91% ODDS OF A FED RISE, 9 DEC"
 
-# (slug, tag, headline, summary, source, chip) — pictured stories 1..12.
-# Pictures are shown whole: each is drawn into a 3:2 frame that matches
-# the picture's own proportions, never cropped.
-CARDS = [
+# (slug, tag, headline, summary, source, chip)
+# The four big stories across the top — numbered 1..4 on the page.
+HERO = [
     ("kyiv-embassy", "EUROPE · WAR",
      "Russia pounds Kyiv's embassy district",
-     "Missiles hit the historic centre; embassy damaged, 24+ killed.",
+     "Missiles hit the historic centre; the German embassy and National "
+     "Opera damaged, at least 24 killed.",
      "REUTERS · AFP", "CONFIRMED"),
+    ("gaza-tents", "MIDDLE EAST · HUMANITARIAN",
+     "Rain floods 20,000+ Gaza tents",
+     "Winter storms flooded the tent camps of 1.4m displaced people; "
+     "aid groups warn of disease.",
+     "REUTERS", "REPORTED"),
     ("kim-court", "EAST ASIA · JUSTICE",
      "Court upholds ex-first lady's five-year term",
-     "Kim Keon Hee's term for luxury gifts upheld; nine years in all.",
+     "Appeals court kept her five-year term for luxury gifts; with an "
+     "earlier ruling, nine years in all.",
      "REUTERS", "OFFICIAL"),
+    ("tanker", "MIDDLE EAST · ENERGY",
+     "Tanker struck leaving Hormuz",
+     "An explosion holed the tanker off Oman; crew safe. Tehran "
+     "threatens Gulf oil sites.",
+     "UKMTO", "REPORTED"),
+]
+
+# The eight smaller pictured stories beneath — numbered 5..12.
+SMALL = [
     ("kim-train", "EAST ASIA · DIPLOMACY",
      "Kim Jong Un heads home after first China state visit",
      "Tianjin tour ends the first state visit of his 15 years in power.",
      "REUTERS", "REPORTED"),
-    ("gaza-tents", "MIDDLE EAST · HUMANITARIAN",
-     "Rain floods 20,000+ Gaza tents",
-     "Heavy rain flooded 20,000+ tents; 1.4m displaced live in tents.",
-     "REUTERS", "REPORTED"),
-    ("tanker", "MIDDLE EAST · ENERGY",
-     "Tanker struck leaving Hormuz",
-     "Struck by a projectile; crew safe. Iran threatens Gulf oil sites.",
-     "UKMTO", "REPORTED"),
     ("india-parliament", "SOUTH ASIA · PARLIAMENT",
      "India votes a bigger parliament: 850 seats",
      "Seats rise 790 to 850; a third reserved for women. Passed 363 votes.",
@@ -127,7 +137,6 @@ FOOTER_3 = "Pictures are drawn scenes in a photographic style, not news photogra
 CREAM = (243, 237, 220)
 CARD_BG = (253, 251, 245)
 NAVY = (26, 40, 72)
-NAVY_DARK = (18, 29, 54)
 INK = (24, 26, 30)
 BODY = (38, 40, 44)
 GREY = (96, 94, 90)
@@ -208,7 +217,7 @@ def paste_picture(page, slug, x, y, w, h):
     page.img.paste(im, (X(x), X(y)))
 
 
-def draw_card(page, idx, card, x, y, w, h):
+def draw_card(page, idx, card, x, y, w, h, big):
     slug, tag, headline, summary, source, chip = card
     F = page.f
     page.rect(x, y, w, h, CARD_BG)
@@ -228,16 +237,21 @@ def draw_card(page, idx, card, x, y, w, h):
     tx, tw = x + 8, w - 16
     ty = y + art_h + 5
     page.tracked(tx, ty, tag, F["sans_b"](9.5), RED, tracking=0.8)
-    ty += 13
-    hf = F["sans_b"](17)
+    if big:
+        ty += 14
+        hf, hstep = F["sans_b"](19), 21.5
+        sf, sstep = F["sans"](12.5), 14.5
+    else:
+        ty += 12
+        hf, hstep = F["sans_b"](15), 16
+        sf, sstep = F["sans"](11), 12.5
     for ln in page.wrap(headline, hf, tw):
         page.text(tx, ty, ln, hf, INK)
-        ty += 19
+        ty += hstep
     ty += 1
-    sf = F["sans"](11.5)
     for ln in page.wrap(summary, sf, tw):
         page.text(tx, ty, ln, sf, BODY)
-        ty += 13.5
+        ty += sstep
 
     # bottom row: source left, status chip right
     by = y + h - 15.5
@@ -275,17 +289,22 @@ def render_page():
     page.tracked(0, 46, MASTHEAD_R2, F["sans_b"](11), OCHRE,
                  tracking=1.6, right_at=PAGE - M)
 
-    # ---- card grid: 3 rows of 4 vertical cards ----------------------------
-    y = 90
+    # ---- top row: the four big stories ------------------------------------
     gap = 9
     w = (CW - 3 * gap) / 4
-    rh = 258
-    idx = 0
-    for r in range(3):
+    y = 90
+    hero_h = 288
+    for c in range(4):
+        draw_card(page, c + 1, HERO[c], M + c * (w + gap), y, w, hero_h, big=True)
+    y += hero_h + 8
+
+    # ---- beneath: two rows of four smaller pictured stories ---------------
+    small_h = 244
+    for r in range(2):
         for c in range(4):
-            draw_card(page, idx + 1, CARDS[idx], M + c * (w + gap), y, w, rh)
-            idx += 1
-        y += rh + 8
+            draw_card(page, 5 + r * 4 + c, SMALL[r * 4 + c],
+                      M + c * (w + gap), y, w, small_h, big=False)
+        y += small_h + 8
     grid_bottom = y - 8
 
     # ---- also on Thursday -------------------------------------------------

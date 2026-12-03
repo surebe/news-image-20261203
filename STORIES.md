@@ -185,3 +185,11 @@ pictured stories (1–12) with the same full, uncropped HD scenes; the
 stat band folded into the ALSO header line (Brent + Fed odds) since
 its other figures already appear in card headlines; ALSO renumbered
 13–30. No story, fact or source changed.
+
+## v5 layout (4 big + 8 small pictured stories)
+
+Rebuilt on the owner's direction, following the dev leader's
+hierarchy: four big pictured stories in a row across the top (Kyiv,
+Gaza tents, Kim court, tanker) with the largest type, eight smaller
+pictured stories beneath, ALSO renumbered 13–30 as before. No story,
+fact or source changed.
